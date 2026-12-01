@@ -1,0 +1,31 @@
+# NGUON: uit — ĐH Công nghệ Thông tin - ĐHQG TP.HCM (uit.edu.vn)
+thoi_diem: 2026-12-01 06:59:29 +07:00
+phuong_phap: firecrawl_search + firecrawl_scrape (formats=query; PDF parsers=pdf)
+trang_thai: DA CO 2025-2026 (PDF chinh thuc); CHUA CO 2026-2027 (chua dat st='v')
+
+## Nguon 1 — 2025-2026 (PDF chinh thuc)
+url: https://khtc.uit.edu.vn/node/455
+pdf: https://khtc.uit.edu.vn/sites/default/files/[current-date:custom:Ym]/quyet_dinh_muc_thu_hp_2025-2026_cqdtcntnkstn.pdf
+     (URL goc chua token Drupal chua render: %5Bcurrent-date%3Acustom%3AYm%5D)
+ket_qua:
+- Phạm vi: đại học chính quy chương trình chuẩn, Chính quy Việt – Nhật, Cử nhân Tài năng, Kỹ sư Tài năng
+- Số quyết định: văn bản không ghi số (chỉ có tiêu đề QĐ "V/v Quy định mức thu học phí ... Năm học 2025-2026")
+- Học kỳ chính:
+  - Khóa 2022-2025 (học mới): 37.000.000 đồng/năm học
+  - Khóa 2022-2025 (học lại, cải thiện): 1.150.000 đồng/tín chỉ
+  - Khóa 2021 (học mới, học lại, cải thiện): 1.150.000 đồng/tín chỉ
+  - Khóa 2020 trở về trước: 580.000 đồng/tín chỉ
+  - Tất cả các khóa (học lại môn Lý luận chính trị): 500.000 đồng/tín chỉ
+- Học kỳ hè / ngoài giờ hành chính:
+  - Khóa 2022-2025 (học mới): 575.000 đồng/tín chỉ
+  - Khóa 2022-2025 (học lại, cải thiện): 1.725.000 đồng/tín chỉ
+- Các file PDF khác cùng thư mục: cttt (chương trình tiên tiến), clc (chất lượng cao), vb2cq (văn bằng 2), ltdh (liên thông)
+
+## Nguon 2 — 2026-2027
+url: https://portal.uit.edu.vn/bai-viet/2026-2027-k2025-tro-ve-truoc-thong-bao-ve-viec-thu-hoc-phi-hoc-ky-1-nam-hoc-2026-2027-he-dtdh
+ket_qua: thong bao thu hoc phi HK1 2026-2027, KHONG neu don gia.
+tim_them: search "muc thu hoc phi 2026-2027" tren khtc.uit.edu.vn -> 0 ket qua.
+
+## Ghi chu
+- Can tim quyet dinh muc thu 2026-2027 (co the chua ban hanh hoac nam trong file dinh kem khac).
+- Doi chieu PDF goc truoc khi ghi truong.js.

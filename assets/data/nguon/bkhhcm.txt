@@ -1,0 +1,33 @@
+# NGUON: bkhhcm — Đại học Bách khoa TP.HCM (hcmut.edu.vn)
+thoi_diem: 2026-12-01 06:59:29 +07:00
+phuong_phap: firecrawl_scrape (formats=query, freeform)
+trang_thai: da_co_2_nam — CHO NGUOI DUNG DOI CHIEU (chua dat st='v')
+
+## Nguon 1 — 2025-2026
+url: https://hcmut.edu.vn/bai-viet/thong-bao-muc-thu-hoc-phi-nam-hoc-2025-2026
+ket_qua:
+- Hệ đại trà (chương trình tiêu chuẩn), Khoá 2021 trở về sau (gồm Bằng 2, PFIEV, Song ngành Tàu thủy - Hàng không, chương trình chuyên sâu đặc thù):
+  - Học phí học kỳ: 15.000.00 VNĐ/HK  [nguồn ghi đúng như vậy; nhiều khả năng là 15.000.000 — CẦN ĐỐI CHIẾU]
+  - Đơn giá tín chỉ: 886.000 VNĐ/TC
+- Khóa 2020 PFIEV và Khóa 2020 Song ngành Tàu thủy - Hàng không:
+  - HK1/2025-2026: 9.250.000 VNĐ/HK; 537.000 VNĐ/TC
+  - HK2/2025-2026: 15.000.000 VNĐ/HK; 886.000 VNĐ/TC
+- Dự kiến học phí toàn khóa (Bảng 3.2, VNĐ/năm học): Khóa 2022 — 30.000.000 (2025-2026)
+- Số quyết định: không nêu trên trang
+
+## Nguon 2 — 2026-2027
+url: https://hcmut.edu.vn/bai-viet/thong-bao-muc-thu-hoc-phi--nam-hoc-2026-2027
+ket_qua:
+- Hệ đại trà (chương trình CQ, gồm cả bằng 2, chương trình chuyên sâu đặc thù):
+  - Học phí học kỳ: 15.750.000 VNĐ/HK
+  - Đơn giá tín chỉ: 940.000 VNĐ/TC
+- Dự kiến học phí toàn khóa theo năm học 2026-2027 (Bảng 3.2):
+  - Khóa 2023: 31.500.000 VNĐ/năm
+  - Khóa 2024: 31.500.000 VNĐ/năm
+  - Khóa 2025: 31.500.000 VNĐ/năm
+  - Khóa 2026: 31.500.000 VNĐ/năm
+- Số quyết định: không có
+
+## Ghi chu
+- Trang hub: https://hcmut.edu.vn/dao-tao/hoc-phi (chỉ liệt kê link thông báo)
+- Cần đối chiếu trực tiếp file/PDF gốc trước khi ghi vào truong.js.

@@ -1,0 +1,26 @@
+# NGUON: ueh — Đại học Kinh tế TP.HCM (ueh.edu.vn)
+thoi_diem: 2026-12-01 06:59:29 +07:00
+phuong_phap: firecrawl_search + firecrawl_scrape (formats=query)
+trang_thai: CHUA TRICH DUOC MUC THU (chua dat st='v')
+
+## Nguon 1
+url: https://nhaphoc.ueh.edu.vn/tu-van-truoc-nhap-hoc/dai-hoc-chinh-quy/thong-tin-hoc-phi-hoc-bong/
+ket_qua: "[Đang cập nhật]" — chua co so lieu
+
+## Nguon 2
+url: https://tckt.ueh.edu.vn/TinTuc/?m=457&NO_OBJ=376375&KeySign=3720d56ed5c130011d9e4688dd7c1d79
+ket_qua: thong bao dang anh (image), khong co van ban so lieu
+
+## Nguon 3
+url: https://ueh.edu.vn/tuyen-sinh/ueh-giu-on-dinh-hoc-phi-hoc-ky-cuoi-nam-2026-no-luc-dong-hanh-va-dem-lai-gia-tri-xung-dang-danh-cho-nguoi-hoc-77224
+ket_qua:
+- UEH thu hoc phi HK1 2026-2027 bang muc HK2 2025-2026 (giu on dinh, khong tang)
+- Can cu: Nghi dinh 238/2025/ND-CP ngay 03/9/2025
+- KHONG neu con so cu the
+
+## Da thu them (that bai)
+- https://tckt.ueh.edu.vn/TinTuc/?m=457 — "All scraping engines failed"
+- search PDF tren ueh.edu.vn — chi ra van ban Dang/Hoi sinh vien, khong co bang hoc phi
+
+## Ghi chu
+- Buoc tiep: OCR anh thong bao tren tckt.ueh.edu.vn, hoac tim PDF "muc thu hoc phi 2025-2026 UEH".

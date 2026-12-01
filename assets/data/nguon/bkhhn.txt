@@ -1,0 +1,21 @@
+# NGUON: bkhhn — Đại học Bách khoa Hà Nội (hust.edu.vn)
+thoi_diem: 2026-12-01 06:59:29 +07:00
+phuong_phap: firecrawl_search + firecrawl_scrape (formats=query)
+trang_thai: CHUA TRICH DUOC MUC THU (chua dat st='v')
+
+## Nguon 1 — trang hub
+url: https://hust.edu.vn/vi/sinh-vien/hoc-bong-hoc-phi/hoc-phi-654580.html
+ket_qua: khong co muc hoc phi cu the; chi dan link:
+- https://ctt.hust.edu.vn/DisplayWeb/DisplayBaiViet?baiviet=44562 (thong tin hoc phi 2025-2026)
+- https://ts.hust.edu.vn/b/hoc-phi-hoc-bong (muc hoc phi cac chuong trinh)
+
+## Nguon 2
+url: https://ctt.hust.edu.vn/DisplayWeb/DisplayBaiViet?baiviet=44562
+ket_qua: "Thong tin khong co tren trang" (thu lai voi waitFor 3s van trong)
+
+## Nguon 3
+url: https://ts.hust.edu.vn/b/hoc-phi-hoc-bong
+ket_qua: LOI TAI TRANG — ERR_TUNNEL_CONNECTION (thu ca proxy stealth: "All scraping engines failed")
+
+## Ghi chu
+- Can thu lai ts.hust.edu.vn voi proxy/stealth, hoac tim PDF "muc thu hoc phi nam hoc 2025-2026 HUST" tren hust.edu.vn.

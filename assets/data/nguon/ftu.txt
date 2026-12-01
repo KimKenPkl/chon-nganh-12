@@ -1,0 +1,19 @@
+# NGUON: ftu — Đại học Ngoại thương (ftu.edu.vn)
+thoi_diem: 2026-12-01 06:59:29 +07:00
+phuong_phap: firecrawl_search (nhieu truy van, gioi han domain ftu.edu.vn)
+trang_thai: CHUA CO NGUON CHINH THUC — chi co bao chi ben thu ba (KHONG dung de ghi du lieu)
+
+## Ket qua tim kiem
+- Khong tim thay trang muc thu hoc phi tren ftu.edu.vn (chi co quy che tuyen sinh, quy dinh thu nop, thong bao mien giam).
+- Ung vien: https://thongtintuyensinh.ftu.edu.vn/admissions-methods (thong tin xet tuyen 2026 — chua kiem tra co hoc phi)
+- Ung vien: https://ftu.edu.vn/ (trang chu)
+
+## Tham khao KHONG CHINH THUC (chi de doi chieu sau)
+- https://vnexpress.net/hoc-phi-dai-hoc-ngoai-thuong-nam-2026-tat-ca-nganh-hoc-chi-tiet-nhat-5060333.html — "Học phí Đại học Ngoại thương từ 28 đến 88 triệu đồng"
+
+## Da thu them (that bai)
+- https://thongtintuyensinh.ftu.edu.vn/admissions-methods — "Thong tin nay khong co tren trang"
+- https://hcmc.ftu.edu.vn/nguoi-hoc/van-ban-sinh-vien-2/van-ban-sinh-vien-chinh-quy/van-ban-ban-kh-tc/ — ERR_TUNNEL_CONNECTION
+
+## Ghi chu
+- Buoc tiep: tim "Đề án tuyển sinh 2026 FTU" (PDF) co muc thu; hoac lien he Ban KH-TC.

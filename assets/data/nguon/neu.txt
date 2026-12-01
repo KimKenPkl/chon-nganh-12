@@ -1,0 +1,22 @@
+# NGUON: neu — Đại học Kinh tế Quốc dân (neu.edu.vn)
+thoi_diem: 2026-12-01 06:59:29 +07:00
+phuong_phap: firecrawl_scrape (formats=query, freeform)
+trang_thai: MOT PHAN — 2026-2027 co so quyet dinh; 2025-2026 chi co khoang (chua dat st='v')
+
+## Nguon 1 — 2026-2027 (chinh thuc)
+url: https://fit.neu.edu.vn/post/hoc-phi-neu-nam-hoc-2026-2027-theo-quyet-dinh-985
+ket_qua:
+- Phạm vi: hệ đại học chính quy đại trà (tính theo tín chỉ đăng ký mỗi học kỳ)
+- Khóa 65, 66, 67: 770.000 đồng/tín chỉ
+- Khóa 68 (tuyển sinh 2026): 880.000 đồng/tín chỉ
+- Văn bản: Quyết định số 985/QĐ-ĐHKTQD
+
+## Nguon 2 — 2025 (khoang, khong phai bang muc thu)
+url: https://ptccb.neu.edu.vn/vi/tin-tuc-1396/hoc-phi-dai-hoc-se-tiep-tuc-tang-theo-lo-trinh
+ket_qua:
+- Năm 2025: chương trình chuẩn khoảng 18-25 triệu đồng/năm học
+- Năm 2026: chương trình chuẩn khoảng 20-28 triệu đồng/năm học; CLC/tiên tiến/POHE/tiếng Anh khoảng 41-68 triệu đồng/năm học
+- Căn cứ: Nghị định 238/2025/NĐ-CP ngày 03/9/2025
+
+## Ghi chu
+- Chua co bang muc thu 2025-2026 chinh thuc (chi khoang). Can tim quyet dinh muc thu 2025-2026 tren neu.edu.vn/phong tai chinh.
