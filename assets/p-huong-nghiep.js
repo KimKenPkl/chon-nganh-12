@@ -1,24 +1,13 @@
-/* p-huong-nghiep.js - trac nghiem Holland 12 cau */
+/* p-huong-nghiep.js - trac nghiem Holland 24 cau */
 (function () {
   'use strict';
   var C = window.CN;
   var el = document.getElementById('noi-dung');
   if (!el) return;
 
-  var CAU = [
-    { k: 'R', t: 'Tôi thích sửa chữa đồ đạc trong nhà khi nó hỏng.' },
-    { k: 'I', t: 'Tôi thích đọc lâu một tài liệu để hiểu rõ bản chất vấn đề.' },
-    { k: 'A', t: 'Tôi thích vẽ, viết hoặc sáng tạo một thứ gì đó mới.' },
-    { k: 'S', t: 'Tôi thích giảng giải bài cho bạn cùng lớp.' },
-    { k: 'E', t: 'Tôi thích thuyết phục người khác theo ý mình.' },
-    { k: 'C', t: 'Tôi thích làm việc có số liệu rõ ràng và quy trình cụ thể.' },
-    { k: 'R', t: 'Tôi thích làm việc với máy móc, thiết bị hơn là với giấy tờ.' },
-    { k: 'I', t: 'Tôi thích tìm ra nguyên nhân gốc rễ của một vấn đề.' },
-    { k: 'A', t: 'Tôi thích thiết kế, làm đẹp cho một thứ gì đó.' },
-    { k: 'S', t: 'Tôi thích lắng nghe và giúp người khác.' },
-    { k: 'E', t: 'Tôi thích làm nhóm trưởng, chịu trách nhiệm trước cả nhóm.' },
-    { k: 'C', t: 'Tôi thích tổng hợp, kiểm soát số liệu chi tiết.' }
-  ];
+  // Nguon cau hoi chung voi chamRiasec: C.RIASEC_CAU (24 cau, moi kieu 4 cau).
+  var CAU = C.RIASEC_CAU;
+  var SO_CAU = CAU.length;
 
   var MUC = ['Không đúng', 'Ít đúng', 'Phân vân', 'Khá đúng', 'Rất đúng'];
   var K = ['R', 'I', 'A', 'S', 'E', 'C'];
@@ -40,7 +29,7 @@
   function veCau() {
     return CAU.map(function (c, i) {
       return '<div class="q-card" data-cau="' + i + '">'
-        + '<div class="q-top"><span class="q-num">Câu ' + (i + 1) + ' / 12</span>'
+        + '<div class="q-top"><span class="q-num">Câu ' + (i + 1) + ' / ' + SO_CAU + '</span>'
         + '<span class="badge i">' + TEN[c.k] + '</span></div>'
         + '<p class="q-text">' + c.t + '</p>'
         + '<div class="scale">' + MUC.map(function (m, v) {
@@ -63,10 +52,13 @@
     }).join('');
 
     var ds = xh.map(function (x) {
+      var kh = (x.nganh.toHop && x.nganh.toHop[0]) ? '&khoi=' + encodeURIComponent(x.nganh.toHop[0]) : '';
+      var khTxt = (x.nganh.toHop || []).join(' · ');
       return '<tr><td class="nm">' + C.esc(x.nganh.ten)
-        + '<small>' + C.esc(C.app.tenNhom(x.nganh.nhom)) + '</small></td>'
+        + '<small>' + C.esc(C.app.tenNhom(x.nganh.nhom))
+        + (khTxt ? ' — khối: ' + C.esc(khTxt) : '') + '</small></td>'
         + '<td class="num">' + Math.round(x.phuHop * 100) + '%</td>'
-        + '<td><a class="small" href="tra-cuu.html?q=' + encodeURIComponent(x.nganh.ten) + '">tra cứu</a></td></tr>';
+        + '<td><a class="small" href="tra-cuu.html?q=' + encodeURIComponent(x.nganh.ten) + kh + '">tra cứu</a></td></tr>';
     }).join('');
 
     return '<div class="card"><p class="sec-title">Mã Holland</p>'
@@ -83,23 +75,23 @@
 
   function ve() {
     var xong = tra.filter(function (v) { return v != null; }).length;
-    var pct = Math.round((xong / 12) * 100);
+    var pct = Math.round((xong / SO_CAU) * 100);
 
     el.innerHTML = ''
       + '<section class="page-hero"><div class="wrap">'
       + '<p class="eyebrow"><span class="dot"></span> Hướng nghiệp · Holland RIASEC</p>'
-      + '<h1>12 câu, để biết mình nghiêng về đâu.</h1>'
+      + '<h1>' + SO_CAU + ' câu, để biết mình nghiêng về đâu.</h1>'
       + '<p class="lede">Chọn mức đúng với em ở từng câu. Không có đáp án sai — '
-      + 'chỉ có câu trả lời thành thật và câu trả lời cho có.</p>'
+      + 'chỉ có câu trả lời thành thật và câu trả lời cho có. Khoảng 5 phút.</p>'
       + '</div></section>'
       + '<div class="wrap page-body"><div class="cols">'
       + '<div>'
       + '<div class="row between mb8"><span class="tiny mono muted" id="dem-cau">'
-      + xong + ' / 12 câu đã trả lời</span>'
+      + xong + ' / ' + SO_CAU + ' câu đã trả lời</span>'
       + '<button class="btn btn-ghost btn-sm" id="lamlai">Làm lại</button></div>'
       + '<div class="progress"><i id="thanh" style="width:' + pct + '%"></i></div>'
       + veCau() + '</div>'
-      + '<aside id="kq"><div class="card"><p class="hint" style="margin:0">Trả lời đủ 12 câu để xem kết quả.</p></div></aside>'
+      + '<aside id="kq"><div class="card"><p class="hint" style="margin:0">Trả lời đủ ' + SO_CAU + ' câu để xem kết quả.</p></div></aside>'
       + '</div></div>';
 
     document.getElementById('lamlai').addEventListener('click', function () {
@@ -122,10 +114,10 @@
       }
       var xong2 = tra.filter(function (x) { return x != null; }).length;
       var dem = document.getElementById('dem-cau');
-      if (dem) dem.textContent = xong2 + ' / 12 câu đã trả lời';
+      if (dem) dem.textContent = xong2 + ' / ' + SO_CAU + ' câu đã trả lời';
       var thanh = document.getElementById('thanh');
-      if (thanh) thanh.style.width = Math.round((xong2 / 12) * 100) + '%';
-      if (xong2 === 12) document.getElementById('kq').innerHTML = veKQ();
+      if (thanh) thanh.style.width = Math.round((xong2 / SO_CAU) * 100) + '%';
+      if (xong2 === SO_CAU) document.getElementById('kq').innerHTML = veKQ();
     });
   }
 

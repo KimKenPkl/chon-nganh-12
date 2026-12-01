@@ -1,4 +1,4 @@
-# Chọn Ngành 12
+# La Bàn 12
 
 Công cụ tĩnh cho giáo viên THPT: tra học phí **2025–2026** và **2026–2027** theo ngành và
 trường, lập phiếu ba nhóm nguyện vọng, in A4.

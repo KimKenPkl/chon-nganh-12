@@ -1,6 +1,6 @@
 module.exports = {
   'index': [
-    'Chọn Ngành 12 — học phí 2025-2026 và 2026-2027 cho học sinh lớp 12',
+    'La Bàn 12 — học phí 2025-2026 và 2026-2027 cho học sinh lớp 12',
     'Tra học phí hai năm của từng ngành, tổng chi phí cả khoá, trắc nghiệm hướng nghiệp Holland và phiếu tư vấn ba nhóm nguyện vọng. Số liệu có nguồn, chỗ thiếu ghi rõ.'
   ],
   'tra-cuu': [
@@ -12,8 +12,8 @@ module.exports = {
     'Gán từng lựa chọn ngành - trường vào ba nhóm nguyện vọng, xem học phí và tổng cả khoá, in phiếu tư vấn A4 cho học sinh và phụ huynh.'
   ],
   'huong-nghiep': [
-    'Trắc nghiệm hướng nghiệp Holland (RIASEC) — 12 câu',
-    '12 câu hỏi ngắn xác định kiểu tính cách nghề nghiệp Holland, trả về mã ba khuynh hướng và gợi ý ngành phù hợp.'
+    'Trắc nghiệm hướng nghiệp Holland (RIASEC) — 24 câu',
+    '24 câu hỏi ngắn xác định kiểu tính cách nghề nghiệp Holland, trả về mã ba khuynh hướng và gợi ý ngành phù hợp.'
   ],
   'so-sanh': [
     'So sánh ngành - trường theo học phí và tổng cả khoá',

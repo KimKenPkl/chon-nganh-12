@@ -43,17 +43,5 @@ window.RIASEC = {
   }
 };
 
-window.RIASEC_CAU = [
-  'Toi thich sua chua do dac trong nha khi no hong.',
-  'Toi thich doc lau mot tai lieu de hieu ro ban chat van de.',
-  'Toi thich ve, viet hoac sang tao mot thu gi do moi.',
-  'Toi thich giang giai bai cho ban cung lop.',
-  'Toi thich thuyet phuc nguoi khac theo y minh.',
-  'Toi thich lam viec co so lieu ro rang va quy trinh cu the.',
-  'Toi thich lam viec voi may moc, thiet bi hon la voi giay to.',
-  'Toi thich tim ra nguyen nhan goc re cua mot van de.',
-  'Toi thich thiet ke, lam dep cho mot thu gi do.',
-  'Toi thich lang nghe va giup nguoi khac.',
-  'Toi thich lam nhom truong, chiu trach nhiem truoc ca nhom.',
-  'Toi thich tong hop, kiem soat so lieu chi tiet.'
-];
+// Cau hoi trac nghiem chuyen sang C.RIASEC_CAU (parts/riasec__02.js) — 24 cau co dau.
+// window.RIASEC ben tren la mo ta 6 kieu, dung lam tu lieu tham khao.

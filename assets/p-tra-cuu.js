@@ -14,9 +14,46 @@
     nhom: '',
     max: '',
     diemMax: '',
+    khoi: qs.get('khoi') || '',
     chiV: false,
     sort: 'ten'
   };
+
+  /* ---- khoi thi / to hop: gan dong hoc phi voi nganh de loc theo to hop ---- */
+  var TO = window.TO_HOP || [];
+  var NG = window.NGANH || [];
+  function nn(s) {
+    return (s || '').toLowerCase().replace(/đ/g, 'd').normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '').replace(/&/g, ' va ')
+      .replace(/[-—–]/g, ' ').replace(/\(.*?\)/g, ' ')
+      .replace(/\s+/g, ' ').trim();
+  }
+  var ngByTen = {};
+  NG.forEach(function (g) { ngByTen[nn(g.ten)] = g; });
+  function tuTrong(s) { return nn(s).split(' ').sort().join(' '); }
+  var ngByTu = {};
+  NG.forEach(function (g) { ngByTu[tuTrong(g.ten)] = g; });
+  function ngCua(r) {
+    if (r.__ng !== undefined) return r.__ng;
+    var k = nn(r.n);
+    var g = ngByTen[k];
+    if (!g) for (var m in ngByTen) { if (k.indexOf(m) === 0) { g = ngByTen[m]; break; } }
+    if (!g) for (var m2 in ngByTen) { if (m2.indexOf(k) === 0) { g = ngByTen[m2]; break; } }
+    if (!g) g = ngByTu[tuTrong(r.n)] || null;
+    r.__ng = g || null;
+    return r.__ng;
+  }
+  function khoiCua(r) {
+    var g = ngCua(r);
+    return (g && g.toHop) ? g.toHop : [];
+  }
+  function dsKhoi() {
+    var dung = {};
+    H.ds().forEach(function (r) { khoiCua(r).forEach(function (k) { dung[k] = 1; }); });
+    return TO.filter(function (t) { return dung[t.ma]; })
+      .sort(function (a, b) { return a.ma < b.ma ? -1 : 1; });
+  }
+  function nhanKhoi(t) { return t.ma + ' — ' + t.ten; }
 
   function dsTruong() {
     var s = {};
@@ -46,6 +83,7 @@
   function khop(r) {
     if (loc.truong && r.t !== loc.truong) return false;
     if (loc.nhom && r.nhom !== loc.nhom) return false;
+    if (loc.khoi && khoiCua(r).indexOf(loc.khoi) < 0) return false;
     if (loc.chiV && !(r.sa === 'v' && r.sb === 'v')) return false;
     if (loc.max === 'free') {
       if (!(r.b === 0 || r.a === 0)) return false;
@@ -102,8 +140,12 @@
     var tong = H.tong(r.b, n);
     var on = H.co(i);
     var ten = r.n.indexOf(r.t) >= 0 ? r.n : r.n;
+    var khoiTxt = khoiCua(r).join(' · ');
     return '<tr>'
-      + '<td class="nm">' + C.esc(ten) + '<small>' + C.esc(r.t) + ' · ' + C.esc(r.tinh) + '</small></td>'
+      + '<td class="nm">' + C.esc(ten)
+      + '<small>' + C.esc(r.t) + ' · ' + C.esc(r.tinh) + '</small>'
+      + (khoiTxt ? '<small class="khoi">Khối: ' + C.esc(khoiTxt) + '</small>' : '')
+      + '</td>'
       + '<td class="num" data-l="2025–26">' + soTien(r.a) + '</td>'
       + '<td class="num" data-l="2026–27">' + soTien(r.b) + '</td>'
       + '<td class="num" data-l="Chênh">' + H.chenh(r) + '</td>'
@@ -176,6 +218,10 @@
       + opt(dsTruong(), loc.truong) + '</select></div>'
       + '<div class="field"><label for="fn">Nhóm</label><select id="fn"><option value="">tất cả</option>'
       + opt(dsNhom(), loc.nhom) + '</select></div>'
+      + '<div class="field"><label for="fk">Khối xét tuyển</label><select id="fk"><option value="">tất cả khối</option>'
+      + dsKhoi().map(function (t) {
+          return '<option value="' + C.esc(t.ma) + '"' + (t.ma === loc.khoi ? ' selected' : '') + '>' + C.esc(nhanKhoi(t)) + '</option>';
+        }).join('') + '</select></div>'
       + '<div class="field"><label for="fm">Học phí</label><select id="fm">'
       + '<option value="">mọi mức</option>'
       + '<option value="20">≤ 20 tr</option>'
@@ -215,19 +261,26 @@
       + 'giả định tăng 5%/năm — là ước tính, không phải cam kết của trường. Cột “Điểm 2025” là điểm chuẩn '
       + 'phương thức xét điểm thi tốt nghiệp THPT, thang 30, đọc từ bảng công bố của trường; dấu — nghĩa là '
       + 'chưa đọc được từ trang trường, không phải trường không lấy điểm. Bấm dấu + để đưa một dòng vào '
-      + 'phiếu tư vấn.</p>'
+      + 'phiếu tư vấn. Bộ lọc “Khối xét tuyển” dựa trên tổ hợp công bố của ngành; mỗi trường có thể '
+      + 'công bố tổ hợp riêng — luôn đối chiếu đề án tuyển sinh trước khi chọn.</p>'
       + '</div>'
       + '<div id="chon-bar"></div>';
 
     document.getElementById('q').addEventListener('input', function (e) { loc.q = e.target.value; veThan(); });
     document.getElementById('ft').addEventListener('change', function (e) { loc.truong = e.target.value; veThan(); });
     document.getElementById('fn').addEventListener('change', function (e) { loc.nhom = e.target.value; veThan(); });
+    document.getElementById('fk').addEventListener('change', function (e) {
+      loc.khoi = e.target.value;
+      if (loc.khoi) { var u = new URLSearchParams(window.location.search); u.set('khoi', loc.khoi); history.replaceState(null, '', '?' + u.toString()); }
+      veThan();
+    });
     document.getElementById('fm').addEventListener('change', function (e) { loc.max = e.target.value; veThan(); });
     document.getElementById('fd').addEventListener('change', function (e) { loc.diemMax = e.target.value; veThan(); });
     document.getElementById('fs').addEventListener('change', function (e) { loc.sort = e.target.value; veThan(); });
     document.getElementById('cv').addEventListener('change', function (e) { loc.chiV = e.target.checked; veThan(); });
     document.getElementById('xoa-loc').addEventListener('click', function () {
-      loc = { q: '', truong: '', nhom: '', max: '', diemMax: '', chiV: false, sort: 'ten' };
+      loc = { q: '', truong: '', nhom: '', max: '', diemMax: '', khoi: '', chiV: false, sort: 'ten' };
+      history.replaceState(null, '', location.pathname);
       ve();
     });
 
