@@ -161,6 +161,7 @@
     var n = H.nam(r);
     var tong = H.tong(r.b, n);
     var on = H.co(i);
+    var linkDc = window.TS247 ? window.TS247[r.m] : '';
     var ten = r.n.indexOf(r.t) >= 0 ? r.n : r.n;
     var khoiTxt = khoiCua(r).join(' · ');
     var x = xt(r);
@@ -180,7 +181,10 @@
       + '<td class="num" data-l="Chênh">' + H.chenh(r) + '</td>'
       + '<td class="num" data-l="Cả khoá">' + (isFinite(tong) ? '≈' + H.tien(Math.round(tong)) + ' tr' : '—') + '</td>'
       + '<td class="num" data-l="Điểm 2025">' + diem(r) + '</td>'
-      + '<td data-l="Nguồn">' + H.badge(r.sb) + '<span class="src">' + C.esc(r.nguon) + '</span></td>'
+      + '<td data-l="Nguồn">' + H.badge(r.sb) + '<span class="src">' + C.esc(r.nguon) + '</span>'
+      + (linkDc ? '<a class="dc-link" href="' + C.esc(linkDc) + '" target="_blank" rel="noopener" '
+        + 'title="Bảng điểm chuẩn đầy đủ các năm của trường (mở tab mới)">Điểm chuẩn ↗</a>' : '')
+      + '</td>'
       + '<td data-l="">'
       + '<button class="rowbtn ' + (on ? 'on' : '') + '" data-add="' + i + '" '
       + 'aria-label="' + (on ? 'Bỏ khỏi phiếu' : 'Thêm vào phiếu') + '" '
@@ -293,7 +297,8 @@
       + '<p class="hint mt16">Đơn vị: triệu đồng/năm. “Cả khoá” = học phí 2026–2027 nhân số năm, '
       + 'giả định tăng 5%/năm — là ước tính, không phải cam kết của trường. Cột “Điểm 2025” là điểm chuẩn '
       + 'phương thức xét điểm thi tốt nghiệp THPT, thang 30, đọc từ bảng công bố của trường; dấu — nghĩa là '
-      + 'chưa đọc được từ trang trường, không phải trường không lấy điểm. Bấm dấu + để đưa một dòng vào '
+      + 'chưa đọc được từ trang trường, không phải trường không lấy điểm. Link “Điểm chuẩn ↗” mở bảng '
+      + 'điểm chuẩn đầy đủ các năm của trường. Bấm dấu + để đưa một dòng vào '
       + 'phiếu tư vấn. Bộ lọc “Khối xét tuyển” dựa trên tổ hợp công bố của ngành; mỗi trường có thể '
       + 'công bố tổ hợp riêng — luôn đối chiếu đề án tuyển sinh trước khi chọn. Dòng “PT” liệt kê phương thức '
       + 'xét tuyển; dấu ↗ nghĩa là trường có thêm điểm thi đánh giá năng lực/tư duy (rê chuột để xem khoảng điểm) '

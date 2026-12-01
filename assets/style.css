@@ -504,3 +504,8 @@ td .src{display:block;margin-top:6px;font:500 12px/1.4 var(--body);color:var(--m
   .scale .chip{white-space:normal;overflow:visible;text-overflow:clip;
     line-height:1.2;padding:6px 3px;font-size:13px}
 }
+
+/* lien ket diem chuan day du (link-out) */
+.dc-link{display:inline-block;margin-top:4px;font:700 12px/1 var(--head);color:var(--blue-600);
+  text-decoration:none;border:1px solid var(--blue-100);border-radius:var(--r-pill);padding:4px 9px;transition:background .15s var(--ease),color .15s var(--ease)}
+.dc-link:hover{background:var(--blue-50);text-decoration:none}
