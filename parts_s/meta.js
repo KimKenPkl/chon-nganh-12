@@ -15,6 +15,10 @@ module.exports = {
     'Trắc nghiệm hướng nghiệp Holland (RIASEC) — 24 câu',
     '24 câu hỏi ngắn xác định kiểu tính cách nghề nghiệp Holland, trả về mã ba khuynh hướng và gợi ý ngành phù hợp.'
   ],
+  'san-chi-so': [
+    'Sàn chỉ số ngành — chi phí, cạnh tranh và độ phủ — La Bàn 12',
+    'Bảng chỉ số từng nhóm ngành: chi phí trung bình, tốc độ tăng học phí, điểm chuẩn trung bình và độ phủ trường đào tạo — tính trực tiếp từ dữ liệu của trang.'
+  ],
   'so-sanh': [
     'So sánh ngành - trường theo học phí và tổng cả khoá',
     'Đặt tối đa 4 lựa chọn cạnh nhau, xem chênh lệch học phí từng năm, số năm đào tạo và tổng chi phí cả khoá.'

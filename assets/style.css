@@ -602,3 +602,10 @@ td.nm small.khoi,td.nm small.pt{transition:color .15s}
   .chip-a,.chip-b{animation:none}
   .card:hover,.kpi:hover,.stat:hover{transform:none}
 }
+
+/* chi so dang tien + cot sinh hoac */
+td .dm{display:inline-block;margin-top:3px;font:700 11.5px/1 var(--head);padding:3px 8px;border-radius:var(--r-pill);border:1.5px solid currentColor}
+.dm.d3{color:var(--ok);background:var(--ok-soft)}
+.dm.d2{color:var(--warn);background:var(--warn-soft)}
+.dm.d1{color:var(--bad);background:var(--bad-soft)}
+td small + small{margin-top:2px}

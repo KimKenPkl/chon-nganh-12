@@ -16,9 +16,35 @@
     diemMax: '',
     khoi: qs.get('khoi') || '',
     pt: qs.get('pt') || '',
+    hb: false,
+    ganSH: false,
+    nganSach: '',
     chiV: false,
     sort: 'ten'
   };
+
+  /* ---- chi phi sinh hoac theo tinh (sinhhoi.js) ---- */
+  var SH = (window.SINHHOI && window.SINHHOI.dong) || {};
+  function shTb(tinh) {
+    var v = SH[tinh];
+    return v ? (v[0] + v[1]) / 2 : null;
+  }
+  function ckCo(r, n) {
+    var ck = H.tong(r.b, n);
+    if (!isFinite(ck)) return null;
+    if (loc.ganSH) {
+      var sh = shTb(r.tinh);
+      if (sh) ck = ck + Math.round(sh * 12 * n);
+    }
+    return ck;
+  }
+  function dangTien(r) {
+    var d = H.dc(r);
+    var n = H.nam(r);
+    var ck = ckCo(r, n);
+    if (!d || !ck || ck <= 0) return null;
+    return d.d / ck * 100; /* diem tren moi 100 trieu chi phi */
+  }
 
   /* ---- phuong thuc xet tuyen + diem danh gia + hoc bong (xettuyen.js) ---- */
   var XT = (window.XETTUYEN && window.XETTUYEN.dong) || {};
@@ -106,6 +132,21 @@
     if (loc.nhom && r.nhom !== loc.nhom) return false;
     if (loc.khoi && khoiCua(r).indexOf(loc.khoi) < 0) return false;
     if (loc.pt && ptCua(r).indexOf(loc.pt) < 0) return false;
+    if (loc.hb) {
+      var x = xt(r);
+      if (!x || !x.hb) return false;
+    }
+    if (loc.nganSach && isFinite(Number(loc.nganSach))) {
+      var ns = Number(loc.nganSach);
+      var n = H.nam(r);
+      var tienNam = isFinite(r.b) ? r.b : r.a;
+      if (!isFinite(tienNam)) return false;
+      if (loc.ganSH) {
+        var sh2 = shTb(r.tinh);
+        if (sh2) tienNam += sh2 * 12;
+      }
+      if (!(tienNam <= ns)) return false;
+    }
     if (loc.chiV && !(r.sa === 'v' && r.sb === 'v')) return false;
     if (loc.max === 'free') {
       if (!(r.b === 0 || r.a === 0)) return false;
@@ -141,6 +182,8 @@
         var b = isFinite(y.a) && isFinite(y.b) && y.a > 0 ? (y.b - y.a) / y.a : -1;
         return b - a;
       });
+    } else if (loc.sort === 'dm-desc') {
+      d.sort(function (x, y) { return (dangTien(y) || -1) - (dangTien(x) || -1); });
     } else if (loc.sort === 'dc-desc' || loc.sort === 'dc-asc') {
       var thap = loc.sort === 'dc-asc';
       d.sort(function (x, y) {
@@ -159,9 +202,16 @@
 
   function dong(r, i) {
     var n = H.nam(r);
-    var tong = H.tong(r.b, n);
+    var tong = ckCo(r, n);
     var on = H.co(i);
     var linkDc = window.TS247 ? window.TS247[r.m] : '';
+    var dm = dangTien(r);
+    var dmHtml = dm == null ? ''
+      : '<span class="dm d' + (dm >= 1.5 ? '3' : dm >= 1 ? '2' : '1') + '" title="Điểm chuẩn trên mỗi 100 triệu tổng chi phí (' + (loc.ganSH ? 'gồm sinh hoạt' : 'chỉ học phí') + ')">đáng tiền ' + dm.toFixed(1) + '</span>';
+    var shHtml = loc.ganSH ? (function () {
+      var sh = shTb(r.tinh);
+      return sh ? '<small>sinh hoạt ≈ ' + H.tien(Math.round(sh * 12)) + ' tr/năm tại ' + C.esc(r.tinh) + '</small>' : '';
+    })() : '';
     var ten = r.n.indexOf(r.t) >= 0 ? r.n : r.n;
     var khoiTxt = khoiCua(r).join(' · ');
     var x = xt(r);
@@ -179,8 +229,8 @@
       + '<td class="num" data-l="2025–26">' + soTien(r.a) + '</td>'
       + '<td class="num" data-l="2026–27">' + soTien(r.b) + '</td>'
       + '<td class="num" data-l="Chênh">' + H.chenh(r) + '</td>'
-      + '<td class="num" data-l="Cả khoá">' + (isFinite(tong) ? '≈' + H.tien(Math.round(tong)) + ' tr' : '—') + '</td>'
-      + '<td class="num" data-l="Điểm 2025">' + diem(r) + '</td>'
+      + '<td class="num" data-l="Cả khoá">' + (isFinite(tong) ? '≈' + H.tien(Math.round(tong)) + ' tr' + (shHtml ? '' : '') : '—') + shHtml + '</td>'
+      + '<td class="num" data-l="Điểm 2025">' + diem(r) + dmHtml + '</td>'
       + '<td data-l="Nguồn">' + H.badge(r.sb) + '<span class="src">' + C.esc(r.nguon) + '</span>'
       + (linkDc ? '<a class="dc-link" href="' + C.esc(linkDc) + '" target="_blank" rel="noopener" '
         + 'title="Bảng điểm chuẩn đầy đủ các năm của trường (mở tab mới)">Điểm chuẩn ↗</a>' : '')
@@ -283,7 +333,12 @@
       + '<option value="tang-desc">mức tăng cao nhất</option>'
       + '<option value="dc-desc">điểm 2025 cao → thấp</option>'
       + '<option value="dc-asc">điểm 2025 thấp → cao</option>'
+      + '<option value="dm-desc">đáng tiền nhất</option>'
       + '</select></div>'
+      + '<div class="field"><label for="fb" title="Học phí + sinh hoạt (nếu bật) trên mỗi năm">Ngân sách/năm</label>'
+      + '<input id="fb" type="number" min="0" step="5" placeholder="vd: 60" value="' + C.esc(loc.nganSach) + '" style="width:110px"></div>'
+      + '<label class="check"><input id="csh" type="checkbox"' + (loc.ganSH ? ' checked' : '') + '> tính thêm sinh hoạt theo tỉnh</label>'
+      + '<label class="check"><input id="chb" type="checkbox"' + (loc.hb ? ' checked' : '') + '> có học bổng</label>'
       + '<label class="check"><input id="cv" type="checkbox"' + (loc.chiV ? ' checked' : '') + '> chỉ số đã đối chiếu</label>'
       + '<button class="btn btn-ghost btn-sm" id="xoa-loc" type="button">Xoá lọc</button>'
       + '</div>'
@@ -323,8 +378,11 @@
     document.getElementById('fd').addEventListener('change', function (e) { loc.diemMax = e.target.value; veThan(); });
     document.getElementById('fs').addEventListener('change', function (e) { loc.sort = e.target.value; veThan(); });
     document.getElementById('cv').addEventListener('change', function (e) { loc.chiV = e.target.checked; veThan(); });
+    document.getElementById('csh').addEventListener('change', function (e) { loc.ganSH = e.target.checked; veThan(); });
+    document.getElementById('chb').addEventListener('change', function (e) { loc.hb = e.target.checked; veThan(); });
+    document.getElementById('fb').addEventListener('input', function (e) { loc.nganSach = e.target.value; veThan(); });
     document.getElementById('xoa-loc').addEventListener('click', function () {
-      loc = { q: '', truong: '', nhom: '', max: '', diemMax: '', khoi: '', pt: '', chiV: false, sort: 'ten' };
+      loc = { q: '', truong: '', nhom: '', max: '', diemMax: '', khoi: '', pt: '', hb: false, ganSH: false, nganSach: '', chiV: false, sort: 'ten' };
       history.replaceState(null, '', location.pathname);
       ve();
     });
