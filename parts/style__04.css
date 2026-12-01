@@ -19,7 +19,7 @@
 
 /* ---------- màn hình vừa ---------- */
 @media (max-width:1100px){
-  .nav a{padding:9px 9px;font-size:13px}
+  .nav a{padding:9px 9px;font-size:14px}
   .hero-in{gap:36px}
   .chip-a{left:-8px}
   .chip-b{right:-6px}
@@ -45,8 +45,8 @@
   .nav{order:3;flex-basis:100%;padding-bottom:10px;margin-left:0}
   .head-in{flex-wrap:wrap;padding-top:10px}
   .head-cta{display:none}
-  .brand b{font-size:15px}
-  .brand small{font-size:12px}
+  .brand b{font-size:16px}
+  .brand small{font-size:13px}
   .mark{width:38px;height:38px;border-radius:11px}
   .hero{padding:36px 0 44px}
   .hero-facts{gap:8px 18px}
@@ -72,7 +72,7 @@
   .foot-bottom{flex-direction:column;align-items:flex-start;gap:6px}
   .article-layout{padding:32px 24px 56px}
   .scale{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
-  .scale .chip{font-size:11px;padding:8px 2px}
+  .scale .chip{font-size:12px;padding:8px 2px}
   .q-card{padding:16px}
   .cmp thead th,.cmp tbody td{padding:12px}
 }
@@ -86,14 +86,14 @@
   .tablewrap tbody tr{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;background:#fff;border:1px solid var(--line);border-radius:var(--r-md);padding:16px;box-shadow:var(--sh-1)}
   .tablewrap tbody tr:hover td{background:transparent}
   .tablewrap tbody td{display:block;border:0;padding:0;text-align:left!important;min-width:0}
-  .tablewrap tbody td::before{content:attr(data-l);display:block;font:700 9px/1 var(--head);letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+  .tablewrap tbody td::before{content:attr(data-l);display:block;font:700 10px/1 var(--head);letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
   .tablewrap tbody td:first-child{grid-column:1/-1;border-bottom:1px solid var(--line);padding-bottom:10px}
   .tablewrap tbody td:first-child::before{display:none}
   .tablewrap tbody td[data-l=""]::before{display:none}
   .tablewrap tbody td:last-child{grid-column:1/-1;display:flex;justify-content:flex-end;padding-top:4px}
   .tablewrap tbody td:last-child::before{display:none}
   .tablewrap tbody td .src{max-width:none}
-  .tablewrap tbody td.num{font-size:14px}
+  .tablewrap tbody td.num{font-size:15px}
   .tablewrap tbody tr td[colspan]{grid-column:1/-1}
 }
 
@@ -112,12 +112,12 @@
   .site .brand{min-height:44px}
   .brand small,.eyebrow,.tag,.post-tag,.step-time,.toc-title,
   .kpi span,.stat span,.field label,.badge,.tier,.sec-title,
-  td .src,.report-row .price i,.site h4,td.nm small,.q-num{font-size:12px}
+  td .src,.report-row .price i,.site h4,td.nm small,.q-num{font-size:13px}
   .field input,.field select{min-height:44px;padding:0}
   .rowbtn{width:44px;height:44px}
   .btn-sm{min-height:44px}
   .chip,.btnchip{min-height:44px}
   .toc a{min-height:44px;display:flex;align-items:center;padding:8px 0}
   .scale .chip{white-space:normal;overflow:visible;text-overflow:clip;
-    line-height:1.2;padding:6px 3px;font-size:12px}
+    line-height:1.2;padding:6px 3px;font-size:13px}
 }

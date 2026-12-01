@@ -137,7 +137,7 @@
     + 'Trang này không nói em có đỗ hay không.</p>'
     + '<p><b>Không phải báo giá.</b> Học phí có thể đổi giữa khoá. Số ở đây để lập kế hoạch, '
     + 'không phải cam kết của trường.</p>'
-    + '<p><b>Chưa đủ 33 trường.</b> Chín trường có dòng trong bảng. Phần còn lại đang chờ '
+    + '<p><b>Chưa đủ 46 trường.</b> Chín trường có dòng trong bảng. Phần còn lại đang chờ '
     + 'bảng mức thu chính thức, không đoán.</p></div></section>'
 
     + '<section id="bao-loi"><p class="sec-title">Báo sai</p><h2>Thấy số không đúng thì nói</h2>'

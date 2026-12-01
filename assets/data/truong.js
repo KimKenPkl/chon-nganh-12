@@ -63,3 +63,26 @@ window.TRUONG.push(
 { m:'dhct', t:'Đại học Cần Thơ', tinh:'Cần Thơ', loai:'c', muc:2, hp:[14,24], tang:6, st:'u', ng:['nong','cnsh','attp','moitruong','cntt','kt','tp','nn-anh','supham','toan','hoa','sinh','ly','xh'] },
 { m:'dhdl-hcm', t:'Đại học Du lịch - Khách sạn TP.HCM', tinh:'TP.HCM', loai:'c', muc:2, hp:[18,28], tang:7, st:'u', ng:['dulich','ks','nn-anh','qtkd','mkt','pr'] }
 );
+window.TRUONG.push(
+{ m:'bkdn', t:'Đại học Bách khoa - ĐH Đà Nẵng', tinh:'Đà Nẵng', loai:'c', muc:1, hp:[24,36], tang:8, st:'u', ng:['cntt','ktpm','khdl','ai','bd','vmach','robot','ck','oto','xd','hh','dt','tdh','vt','nltt'] },
+{ m:'due', t:'Đại học Kinh tế - ĐH Đà Nẵng', tinh:'Đà Nẵng', loai:'c', muc:2, hp:[20,30], tang:7, st:'u', ng:['tcnh','kt','ktct','gvc','qtkd','mkt','tkdq','fintech','log','bds'] },
+{ m:'hue', t:'Đại học Huế', tinh:'Huế', loai:'c', muc:2, hp:[18,28], tang:7, st:'u', ng:['yk','duoc','dh','rhm','yhct','supham','toan','hoa','sinh','nn-anh','dulich','ks','thuy','tscn'] }
+);
+window.TRUONG.push(
+{ m:'qnu', t:'Đại học Quy Nhơn', tinh:'Bình Định', loai:'c', muc:2, hp:[16,26], tang:6, st:'u', ng:['cntt','ktpm','khdl','toan','hoa','sinh','nong','thuy','tscn','dulich','ks','supham','yhct'] },
+{ m:'hcmute', t:'Đại học Sư phạm Kỹ thuật TP.HCM', tinh:'TP.HCM', loai:'c', muc:2, hp:[22,34], tang:7, st:'u', ng:['cntt','ktpm','khdl','dt','tdh','ck','oto','hh','tp','robot','iot','bd'] },
+{ m:'fpt', t:'Đại học FPT', tinh:'Hà Nội', loai:'t', muc:1, hp:[60,90], tang:7, st:'u', ng:['cntt','ktpm','khdl','ai','attt','robot','iot','fintech','mkt','qtkd','tkdq','gvc','dtvt','noithat'] }
+);
+window.TRUONG.push(
+{ m:'ptit', t:'Học viện Công nghệ Bưu chính Viễn thông', tinh:'Hà Nội', loai:'c', muc:1, hp:[24,36], tang:8, st:'u', ng:['cntt','ktpm','khdl','vt','mmt','attt','ai','iot','annm'] },
+{ m:'tdtu', t:'Đại học Tôn Đức Thắng', tinh:'TP.HCM', loai:'t', muc:1, hp:[42,65], tang:7, st:'u', ng:['cntt','ktpm','khdl','ai','ck','oto','dt','tdh','qtkd','mkt','tcnh','kientruc','dtvt','log'] },
+{ m:'vlu', t:'Đại học Văn Lang', tinh:'TP.HCM', loai:'t', muc:2, hp:[32,48], tang:7, st:'u', ng:['cntt','ktpm','khdl','ysinh','duoc','dh','ck','oto','qtkd','mkt','luat','kientruc','dtvt','noithat'] }
+);
+window.TRUONG.push(
+{ m:'dlu', t:'Đại học Đà Lạt', tinh:'Lâm Đồng', loai:'c', muc:2, hp:[16,26], tang:6, st:'u', ng:['cntt','nong','cnsh','nncn','thuy','moitruong','dulich','ks','toan','hoa','sinh','nn-anh'] },
+{ m:'thuyloi', t:'Đại học Thuỷ lợi', tinh:'Hà Nội', loai:'c', muc:2, hp:[18,28], tang:6, st:'u', ng:['xd','moitruong','nltt','khthv','cntt','dt'] },
+{ m:'utc', t:'Đại học Giao thông Vận tải', tinh:'Hà Nội', loai:'c', muc:2, hp:[22,34], tang:7, st:'u', ng:['ck','oto','xd','dt','tdh','cntt','log','kt-hk'] }
+);
+window.TRUONG.push(
+{ m:'ussh', t:'ĐH Khoa học Xã hội và Nhân văn - ĐHQG HN', tinh:'Hà Nội', loai:'c', muc:1, hp:[20,30], tang:7, st:'u', ng:['luat','hcc','tamly','xh','baochi','pr','nn-anh','nn-nhat','nn-trung','nn-han','nn-phap','qhqt','hanhoc','nhat-hoc'] }
+);
