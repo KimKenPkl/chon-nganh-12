@@ -1,19 +1,36 @@
 /* ---------- hero ---------- */
 .hero{position:relative;overflow:hidden;padding:64px 0 72px;background:
-  radial-gradient(900px 420px at 84% -10%,rgba(127,168,191,.13),transparent 62%),
-  radial-gradient(720px 400px at 6% 6%,rgba(44,86,127,.07),transparent 62%),
-  #fff}
+  radial-gradient(900px 420px at 84% -10%,rgba(245,179,1,.10),transparent 62%),
+  radial-gradient(720px 400px at 6% 6%,rgba(91,75,240,.07),transparent 62%),
+  var(--paper)}
 .hero::before{content:"";position:absolute;inset:0;pointer-events:none;
-  background-image:linear-gradient(rgba(27,39,51,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(27,39,51,.035) 1px,transparent 1px);
+  background-image:linear-gradient(rgba(35,32,25,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(35,32,25,.04) 1px,transparent 1px);
   background-size:44px 44px;
   -webkit-mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 76%);
   mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 76%)}
+
+/* mặt trời + trăng vẽ tay: trang trí trôi chậm ở hero */
+.hero .doodle{position:absolute;pointer-events:none;opacity:.9;z-index:0}
+.doodle-sun{top:34px;right:6%;width:74px;height:74px;border-radius:50%;border:3px solid var(--ink);background:var(--sun);
+  box-shadow:var(--pop-sm);animation:spinSlow 24s linear infinite}
+.doodle-sun::after{content:"";position:absolute;inset:14px;border-radius:50%;background:var(--paper)}
+.doodle-ring{bottom:-38px;left:-30px;width:120px;height:120px;border-radius:50%;border:3px dashed var(--accent);
+  animation:spinSlow 40s linear infinite reverse}
+@keyframes spinSlow{to{transform:rotate(360deg)}}
 .hero-in{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:56px;align-items:center}
 .hero-copy h1{max-width:16ch}
+/* nét bút lông sau từ khoá trong h1 */
 .hero-copy h1 em{font-style:normal;color:var(--blue);position:relative;white-space:nowrap}
-.hero-copy h1 em::after{content:"";position:absolute;left:-3px;right:-3px;bottom:.02em;height:.22em;background:rgba(44,86,127,.12);border-radius:3px;z-index:-1}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;margin:0 0 20px;padding:7px 14px;border-radius:var(--r-pill);background:var(--blue-50);border:1px solid var(--blue-100);color:var(--blue-700);font:700 12px/1 var(--head);letter-spacing:.1em;text-transform:uppercase}
-.eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 3px rgba(44,86,127,.16);flex:none}
+.hero-copy h1 em::after{content:"";position:absolute;left:-4px;right:-4px;bottom:.04em;height:.3em;z-index:-1;
+  background:var(--sun);border-radius:6px;transform:skewX(-8deg) rotate(-1deg);
+  animation:markerIn .7s var(--ease) .25s backwards}
+@keyframes markerIn{from{transform:skewX(-8deg) scaleX(0);transform-origin:left}to{transform:skewX(-8deg) scaleX(1)}}
+/* eyebrow dạng sticker dán */
+.eyebrow{display:inline-flex;align-items:center;gap:8px;margin:0 0 20px;padding:8px 15px;border-radius:var(--r-pill);
+  background:var(--paper);border:2px solid var(--ink);color:var(--ink);font:800 12px/1 var(--head);letter-spacing:.1em;text-transform:uppercase;
+  box-shadow:var(--pop-sm);transform:rotate(-1.5deg)}
+.eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px rgba(255,107,74,.18);flex:none;animation:pulseDot 2s infinite}
+@keyframes pulseDot{0%,100%{box-shadow:0 0 0 3px rgba(255,107,74,.18)}50%{box-shadow:0 0 0 6px rgba(255,107,74,.08)}}
 .lede{font-size:18px;line-height:1.75;color:var(--text);max-width:56ch;margin:22px 0 0}
 .search{display:flex;align-items:center;gap:8px;margin:28px 0 0;max-width:540px;background:#fff;border:1px solid var(--line-2);border-radius:var(--r-pill);padding:6px 6px 6px 18px;box-shadow:var(--sh-2)}
 .search svg{width:19px;height:19px;color:var(--muted);flex:none}
@@ -26,7 +43,7 @@
 .hero-facts b{font:700 18px/1 var(--mono);color:var(--ink);letter-spacing:-.02em}
 
 .hero-visual{position:relative}
-.report{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--r-xl);box-shadow:var(--sh-3);padding:24px;transform:rotate(-1deg)}
+.report{position:relative;background:#fff;border:2px solid var(--ink);border-radius:var(--r-xl);box-shadow:8px 8px 0 var(--ink);padding:24px;transform:rotate(-1.6deg)}
 .report-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding-bottom:16px;border-bottom:1px dashed var(--line-2)}
 .tag{display:inline-block;font:700 12px/1 var(--head);letter-spacing:.1em;text-transform:uppercase;color:var(--blue-700);background:var(--blue-50);padding:5px 8px;border-radius:6px;margin-bottom:8px}
 .report h4{font-size:18px}
@@ -38,12 +55,22 @@
 .report-row .price.zero{color:var(--ok)}
 .report-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:16px;font-size:13px;color:var(--muted)}
 .report-foot b{font:600 16px/1 var(--mono);color:var(--ink)}
-.float-chip{position:absolute;display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:var(--r-pill);padding:10px 14px;font:600 13px/1 var(--head);color:var(--ink-2);box-shadow:var(--sh-2);white-space:nowrap}
+.float-chip{position:absolute;display:inline-flex;align-items:center;gap:8px;background:#fff;border:2px solid var(--ink);border-radius:var(--r-pill);padding:10px 14px;font:600 13px/1 var(--head);color:var(--ink-2);box-shadow:var(--pop-sm);white-space:nowrap}
+.chip-a{border-color:var(--mint)}
+.chip-b{border-color:var(--accent)}
 .float-chip b{color:var(--ok);font-family:var(--mono)}
 .chip-a{right:-14px;bottom:-20px;animation:float 7s var(--ease) infinite}
 .chip-b{left:-26px;top:-20px;animation:float 9s var(--ease) infinite reverse}
 .pulse{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(37,107,82,.16)}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+
+/* ---------- dải chạy chữ (ticker) ---------- */
+.ticker{overflow:hidden;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);background:var(--ink);color:var(--paper);
+  padding:11px 0;transform:rotate(-.4deg) scale(1.01);margin:26px 0 0}
+.ticker-in{display:flex;gap:0;width:max-content;animation:marquee 26s linear infinite}
+.ticker span{display:inline-flex;align-items:center;gap:10px;padding:0 26px;font:800 14px/1 var(--head);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.ticker span::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--sun);flex:none}
+@keyframes marquee{to{transform:translateX(-50%)}}
 
 /* ---------- khối trang ---------- */
 .section{padding:78px 0}
@@ -109,7 +136,12 @@
 .faq p{margin:0 0 20px;font-size:16px;line-height:1.75;color:var(--muted)}
 
 /* ---------- dải CTA ---------- */
-.cta-band{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:32px;background:linear-gradient(120deg,#4638D6 0%,#6D5BFF 45%,#F472B6 120%);border-radius:var(--r-xl);padding:44px 48px;box-shadow:0 30px 60px -30px rgba(91,75,240,.35)}
+.cta-band{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:32px;
+  background:var(--ink);color:var(--paper);border:2px solid var(--ink);border-radius:var(--r-xl);
+  padding:44px 48px;box-shadow:10px 10px 0 var(--sun)}
+.cta-band::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.16;
+  background-image:radial-gradient(rgba(255,253,248,.9) 1.5px,transparent 1.5px);background-size:22px 22px}
+.cta-band>*{position:relative}
 .cta-band::after{content:"";position:absolute;right:-80px;top:-80px;width:320px;height:320px;border-radius:50%;background:rgba(255,255,255,.12)}
 .cta-band h2{color:#fff;font-size:clamp(24px,2.6vw,32px);margin-bottom:8px}
 .cta-band p{color:rgba(255,255,255,.88);margin:0;font-size:16px}

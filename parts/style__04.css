@@ -126,3 +126,44 @@
 .dc-link{display:inline-block;margin-top:4px;font:700 12px/1 var(--head);color:var(--blue-600);
   text-decoration:none;border:1px solid var(--blue-100);border-radius:var(--r-pill);padding:4px 9px;transition:background .15s var(--ease),color .15s var(--ease)}
 .dc-link:hover{background:var(--blue-50);text-decoration:none}
+
+/* ---------- hoạt ảnh: xuất hiện khi cuộn (reveal on scroll) ---------- */
+.rv{opacity:0;transform:translateY(18px)}
+.rv.in{opacity:1;transform:none;
+  transition:opacity .55s var(--ease),transform .55s var(--ease)}
+.rv.in.s1{transition-delay:.06s}
+.rv.in.s2{transition-delay:.12s}
+.rv.in.s3{transition-delay:.18s}
+
+/* thẻ nhấc + nghiêng nhẹ khi đưa chuột vào */
+.card{transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
+.card:hover{transform:translate(-2px,-3px) rotate(-.3deg);box-shadow:var(--pop-sm)}
+.kpi,.stat{transition:transform .2s var(--ease)}
+.kpi:hover,.stat:hover{transform:translateY(-3px) rotate(-.4deg)}
+.report{transition:transform .25s var(--ease)}
+.report:hover{transform:rotate(0)}
+td.nm small.khoi,td.nm small.pt{transition:color .15s}
+
+/* hero vào trang: trượt lên tuần tự */
+.hero-copy>*,.hero-visual{animation:rise .7s var(--ease) backwards}
+.hero-copy .eyebrow{animation-delay:.05s}
+.hero-copy h1{animation-delay:.12s}
+.hero-copy .lede{animation-delay:.2s}
+.hero-copy .search{animation-delay:.28s}
+.hero-copy .cta{animation-delay:.34s}
+.hero-copy .hero-facts{animation-delay:.4s}
+.hero-visual{animation-delay:.22s}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+
+/* ticker vào trang */
+.ticker{animation:rise .7s var(--ease) .45s backwards}
+
+/* tôn trọng người dùng muốn ít chuyển động */
+@media (prefers-reduced-motion:reduce){
+  .rv{opacity:1;transform:none}
+  .rv.in{transition:none}
+  .hero-copy>*,.hero-visual,.ticker{animation:none}
+  .doodle-sun,.doodle-ring,.ticker-in{animation:none}
+  .chip-a,.chip-b{animation:none}
+  .card:hover,.kpi:hover,.stat:hover{transform:none}
+}

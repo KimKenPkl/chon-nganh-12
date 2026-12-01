@@ -14,7 +14,14 @@
   --muted:#56657A;
   --line:#E6EAEF;
   --line-2:#D3DAE3;
-  --bg:#FDFCFF;
+  --bg:#FAF7F1;
+  --paper:#FFFDF8;
+  --accent:#FF6B4A;
+  --sun:#F5B301;
+  --mint:#2BB673;
+  --pop:4px 4px 0 var(--ink);
+  --pop-sm:3px 3px 0 var(--ink);
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E");
   --soft:#F5F7F8;
   --soft-2:#EDF1F5;
   --ok:#0E9F6E;
@@ -39,8 +46,14 @@
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:96px}
 body{margin:0;background:var(--bg);color:var(--text);font:17px/1.7 var(--body);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;background-image:var(--grain);mix-blend-mode:multiply;opacity:.5}
 h1,h2,h3,h4{font-family:var(--head);color:var(--ink);margin:0;font-weight:700;letter-spacing:-.02em;line-height:1.2}
 h1{font-size:clamp(34px,4.4vw,57px);font-weight:800;letter-spacing:-.035em;line-height:1.1}
+
+/* gạch chân tay trên tiêu đề mục */
+h2::after{content:"";display:block;width:64px;height:6px;margin-top:10px;border-radius:4px;
+  background:var(--sun);transform:rotate(-1.2deg);transform-origin:left}
+.section h2:nth-of-type(even)::after{background:var(--accent);transform:rotate(1deg)}
 h2{font-size:clamp(26px,3vw,36px);font-weight:800;letter-spacing:-.03em;line-height:1.2}
 h3{font-size:19px;line-height:1.35}
 p{margin:0 0 1em}
@@ -53,6 +66,13 @@ hr{border:0;border-top:1px solid var(--line);margin:0}
 
 .wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 24px}
 .skip{position:absolute;left:0;top:0;clip-path:inset(50%);white-space:nowrap;padding:14px 18px;border-radius:0 0 12px 0;background:var(--ink);color:#fff;z-index:99;font:600 15px var(--head)}
+
+/* sticker xoay nhẹ - dùng cho badge nổi bật */
+.sticker{display:inline-block;padding:6px 14px;border:2px solid var(--ink);border-radius:var(--r-pill);
+  background:var(--sun);color:var(--ink);font:800 12.5px/1 var(--head);letter-spacing:.08em;text-transform:uppercase;
+  box-shadow:var(--pop-sm);transform:rotate(-2deg)}
+.sticker.alt{background:var(--accent);color:#fff;transform:rotate(2deg)}
+.sticker.mint{background:var(--mint);color:#fff;transform:rotate(-1.5deg)}
 .skip:focus{clip-path:none}
 
 /* ---------- thanh trên ---------- */
@@ -72,12 +92,12 @@ hr{border:0;border-top:1px solid var(--line);margin:0}
 .head-cta{flex:none}
 
 /* ---------- nút ---------- */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;border-radius:var(--r-pill);border:1px solid var(--line-2);background:#fff;color:var(--ink);font:700 14.5px/1 var(--head);letter-spacing:.01em;cursor:pointer;text-decoration:none;transition:transform .18s var(--ease),box-shadow .18s var(--ease),background .18s,border-color .18s;white-space:nowrap}
-.btn:hover{text-decoration:none;border-color:var(--blue-100);box-shadow:var(--sh-2);transform:translateY(-1px)}
-.btn:active{transform:translateY(0);box-shadow:var(--sh-1)}
-.btn-primary{background:linear-gradient(180deg,#6D5BFF,#5B4BF0);border-color:transparent;color:#fff;box-shadow:0 10px 24px -12px rgba(91,75,240,.35),inset 0 -3px 0 rgba(0,0,0,.12)}
-.btn-primary:hover{background:linear-gradient(180deg,#7C6DFF,#5B4BF0);box-shadow:0 16px 34px -14px rgba(91,75,240,.40),inset 0 -3px 0 rgba(0,0,0,.12)}
-.btn-ghost{background:var(--blue-50);border-color:transparent;color:var(--blue-700)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 20px;border-radius:var(--r-pill);border:2px solid var(--ink);background:var(--paper);color:var(--ink);font:700 14.5px/1 var(--head);letter-spacing:.01em;cursor:pointer;text-decoration:none;box-shadow:var(--pop-sm);transition:transform .16s var(--ease),box-shadow .16s var(--ease),background .16s;white-space:nowrap}
+.btn:hover{text-decoration:none;transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn-primary{background:linear-gradient(180deg,#6D5BFF,#5B4BF0);color:#fff}
+.btn-primary:hover{background:linear-gradient(180deg,#7C6DFF,#5B4BF0)}
+.btn-ghost{background:var(--paper);color:var(--blue-700)}
 .btn-ghost:hover{background:var(--blue-100)}
 .btn-light{background:#fff;border-color:#fff;color:var(--blue-700)}
 .btn-light:hover{background:#F4F7F9;border-color:#F4F7F9}
