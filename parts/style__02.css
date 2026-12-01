@@ -109,7 +109,7 @@
 .faq p{margin:0 0 20px;font-size:16px;line-height:1.75;color:var(--muted)}
 
 /* ---------- dải CTA ---------- */
-.cta-band{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:32px;background:linear-gradient(120deg,#2C5F86 0%,#0B7BFF 45%,#7FA8BF 120%);border-radius:var(--r-xl);padding:44px 48px;box-shadow:0 30px 60px -30px rgba(27,60,94,.28)}
+.cta-band{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:32px;background:linear-gradient(120deg,#4638D6 0%,#6D5BFF 45%,#F472B6 120%);border-radius:var(--r-xl);padding:44px 48px;box-shadow:0 30px 60px -30px rgba(91,75,240,.35)}
 .cta-band::after{content:"";position:absolute;right:-80px;top:-80px;width:320px;height:320px;border-radius:50%;background:rgba(255,255,255,.12)}
 .cta-band h2{color:#fff;font-size:clamp(24px,2.6vw,32px);margin-bottom:8px}
 .cta-band p{color:rgba(255,255,255,.88);margin:0;font-size:16px}
