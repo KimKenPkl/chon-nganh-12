@@ -75,4 +75,16 @@
     ds.forEach(function (x) { if (x.i === i) x.g = (x.g === g ? '' : g); });
     H.datChon(ds);
   };
+
+  /* ---- diem chuan 2025: tra theo ma truong + ten nganh ---- */
+  H.dc = function (r) {
+    var D = window.DIEMCHUAN;
+    if (!D || !D.dong) return null;
+    var x = D.dong[r.m + '|' + r.n];
+    return x && isFinite(x.d) ? x : null;
+  };
+
+  H.soCoDiem = function () {
+    return H.ds().filter(function (r) { return !!H.dc(r); }).length;
+  };
 })();

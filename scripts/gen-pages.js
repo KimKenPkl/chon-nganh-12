@@ -22,9 +22,15 @@ function esc(s) {
   return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
+// Trang co noi dung tinh trong parts_h/<ten>__*.html thi khong sinh vo rong.
+const tinh = {};
+for (const f of fs.readdirSync(path.join(R, 'parts_h'))) {
+  if (!f.startsWith('_') && f.indexOf('__') > 0) tinh[f.slice(0, f.indexOf('__'))] = 1;
+}
+
 const only = process.argv.slice(2);
 const names = Object.keys(META).filter(function (n) {
-  return n !== 'index' && (only.length === 0 || only.indexOf(n) >= 0);
+  return n !== 'index' && !tinh[n] && (only.length === 0 || only.indexOf(n) >= 0);
 });
 
 const don = [];
@@ -40,7 +46,7 @@ for (const name of names) {
     .replace(/data-page="[^"]*"/, 'data-page="' + name + '"');
 
   // them script cua trang truoc </body>
-  const page = head + '<main id="main">\n<div class="wrap" id="noi-dung"></div>\n' + bottom
+  const page = head + '<main id="main">\n<div id="noi-dung"></div>\n' + bottom
     .replace('</body>', '<script src="assets/p-' + name + '.js"></script>\n</body>');
 
   fs.writeFileSync(path.join(R, name + '.html'), page, 'utf8');

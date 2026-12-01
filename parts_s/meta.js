@@ -1,19 +1,27 @@
 module.exports = {
+  'index': [
+    'Chọn Ngành 12 — học phí 2025-2026 và 2026-2027 cho học sinh lớp 12',
+    'Tra học phí hai năm của từng ngành, tổng chi phí cả khoá, trắc nghiệm hướng nghiệp Holland và phiếu tư vấn ba nhóm nguyện vọng. Số liệu có nguồn, chỗ thiếu ghi rõ.'
+  ],
   'tra-cuu': [
-    'Tra cứu học phí và tổ hợp xét tuyển theo ngành, trường',
-    'Bảng tra cứu ngành - trường: học phí năm 2025-2026 và 2026-2027, tổng chi phí cả khoá, tổ hợp xét tuyển, ghi rõ nguồn và trạng thái từng số liệu.'
+    'Tra cứu học phí 2025-2026 và 2026-2027 theo ngành, trường',
+    'Bảng tra cứu ngành - trường: học phí năm 2025-2026 và 2026-2027, tổng chi phí cả khoá, mức chênh, ghi rõ nguồn và trạng thái từng số liệu.'
   ],
   'tu-van': [
-    'Tư vấn chọn 3 nguyện vọng an toàn, vừa sức, mơ ước',
-    'Nhập điểm của học sinh để xếp ngành - trường vào ba nhóm nguyện vọng và in phiếu tư vấn A4.'
+    'Phiếu tư vấn ba nhóm nguyện vọng an toàn, vừa sức, mơ ước',
+    'Gán từng lựa chọn ngành - trường vào ba nhóm nguyện vọng, xem học phí và tổng cả khoá, in phiếu tư vấn A4 cho học sinh và phụ huynh.'
   ],
   'huong-nghiep': [
-    'Trắc nghiệm hướng nghiệp Holland (RIASEC)',
-    '12 câu hỏi ngắn xác định kiểu tính cách nghề nghiệp Holland và gợi ý nhóm ngành phù hợp.'
+    'Trắc nghiệm hướng nghiệp Holland (RIASEC) — 12 câu',
+    '12 câu hỏi ngắn xác định kiểu tính cách nghề nghiệp Holland, trả về mã ba khuynh hướng và gợi ý ngành phù hợp.'
   ],
   'so-sanh': [
-    'So sánh ngành - trường theo chi phí cả khoá',
-    'Đặt tối đa 4 lựa chọn cạnh nhau, xem chênh lệch học phí từng năm và tổng cả khoá.'
+    'So sánh ngành - trường theo học phí và tổng cả khoá',
+    'Đặt tối đa 4 lựa chọn cạnh nhau, xem chênh lệch học phí từng năm, số năm đào tạo và tổng chi phí cả khoá.'
+  ],
+  'goc-tu-van': [
+    'Góc tư vấn — đọc học phí, chọn nguyện vọng, hiểu dữ liệu',
+    'Ba bài viết cho giáo viên và phụ huynh: ba cái bẫy khi so sánh học phí, vì sao nhóm an toàn không phải nhóm kém, và phần dữ liệu học phí 2026-2027 còn thiếu.'
   ],
   'du-lieu': [
     'Dữ liệu và phương pháp',

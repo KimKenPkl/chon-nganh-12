@@ -1,29 +1,58 @@
-</div>
 </main>
 <footer class="site">
-  <div class="wrap cols">
-    <div>
-      <h4>Chọn Ngành 12</h4>
-      <p class="tiny muted">Công cụ tư vấn hướng nghiệp dùng trong lớp học. Số liệu là tham khảo để lập kế hoạch, không phải cam kết của nhà trường và không phải tư vấn tài chính.</p>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand-col">
+        <a class="brand" href="index.html">
+          <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><path d="m15.6 8.4-2.1 5.1-5.1 2.1 2.1-5.1z"/></svg></span>
+          <span><b>Chọn Ngành 12</b><small>Học phí &amp; nguyện vọng</small></span>
+        </a>
+        <p class="foot-note">Công cụ tĩnh cho giáo viên lớp 12: học phí hai năm, tổng chi phí cả khoá, phiếu tư vấn in được. Không tài khoản, không quảng cáo, không thu thập dữ liệu.</p>
+      </div>
+      <div>
+        <h4>Công cụ</h4>
+        <ul>
+          <li><a href="tra-cuu.html">Tra cứu học phí</a></li>
+          <li><a href="tu-van.html">Phiếu 3 nguyện vọng</a></li>
+          <li><a href="huong-nghiep.html">Trắc nghiệm Holland</a></li>
+          <li><a href="so-sanh.html">So sánh lựa chọn</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Dữ liệu</h4>
+        <ul>
+          <li><a href="du-lieu.html">Nguồn &amp; trạng thái</a></li>
+          <li><a href="du-lieu.html#phuong-phap">Phương pháp</a></li>
+          <li><a href="du-lieu.html#gioi-han">Giới hạn</a></li>
+          <li><a href="goc-tu-van.html">Góc tư vấn</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Dùng trong lớp</h4>
+        <ul>
+          <li><a href="goc-tu-van.html#doc-hoc-phi">Đọc học phí đúng cách</a></li>
+          <li><a href="goc-tu-van.html#ba-nhom">Ba nhóm nguyện vọng</a></li>
+          <li><a href="goc-tu-van.html#con-thieu">Phần dữ liệu còn thiếu</a></li>
+          <li><a href="du-lieu.html#bao-loi">Báo số liệu sai</a></li>
+        </ul>
+      </div>
     </div>
-    <div>
-      <h4>Tra cứu</h4>
-      <ul>
-        <li><a href="tra-cuu.html">Theo ngành &amp; trường</a></li>
-        <li><a href="so-sanh.html">So sánh lựa chọn</a></li>
-        <li><a href="tu-van.html">Xếp 3 nguyện vọng</a></li>
-      </ul>
-    </div>
-    <div>
-      <h4>Về dữ liệu</h4>
-      <ul>
-        <li><a href="du-lieu.html">Nguồn &amp; trạng thái</a></li>
-        <li><a href="du-lieu.html#phuong-phap">Phương pháp</a></li>
-        <li><a href="du-lieu.html#bao-loi">Báo số liệu sai</a></li>
-      </ul>
+    <div class="foot-bottom">
+      <span>© 2026 Chọn Ngành 12 · Số liệu tham khảo để lập kế hoạch, không phải cam kết của nhà trường.</span>
+      <span>HTML/CSS/JS thuần · GitHub Pages</span>
     </div>
   </div>
 </footer>
+<script>
+(function () {
+  var p = document.body.getAttribute('data-page');
+  var links = document.querySelectorAll('.nav a');
+  for (var i = 0; i < links.length; i++) {
+    var h = links[i].getAttribute('href').replace('.html', '');
+    if (h === p) links[i].classList.add('on');
+  }
+})();
+</script>
 <script src="assets/data/tohop.js"></script>
 <script src="assets/data/nhomnganh.js"></script>
 <script src="assets/data/nganh.js"></script>
@@ -31,6 +60,7 @@
 <script src="assets/core.js"></script>
 <script src="assets/data/riasec.js"></script>
 <script src="assets/data/hocphi.js"></script>
+<script src="assets/data/diemchuan.js"></script>
 <script src="assets/ui.js"></script>
 <script src="assets/app.js"></script>
 <script src="assets/page.js"></script>

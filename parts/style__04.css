@@ -1,0 +1,123 @@
+/* ---------- in A4 ---------- */
+@media print{
+  @page{size:A4;margin:14mm}
+  body{background:#fff;font-size:11pt;color:#111}
+  .site-head,.site,.toolbar,.no-print,.cmpbar,.hint,.cta,.hero-visual,.search,.page-hero .eyebrow{display:none!important}
+  .print-only{display:block!important}
+  .wrap{max-width:none;padding:0}
+  .page-hero,.hero{padding:0 0 12px;background:#fff;border:0}
+  .page-hero h1,.hero h1{font-size:20pt}
+  .page-body,.section{padding:0}
+  .card,.tablewrap,.cmp,.pick{box-shadow:none;border-color:#bbb;break-inside:avoid}
+  .cols{display:block}
+  .tablewrap{overflow:visible}
+  thead th{position:static;background:#fff}
+  a{text-decoration:none;color:#111}
+  .badge{border:1px solid currentColor}
+  tr,.pick,.card{break-inside:avoid}
+}
+
+/* ---------- màn hình vừa ---------- */
+@media (max-width:1100px){
+  .nav a{padding:9px 9px;font-size:13px}
+  .hero-in{gap:36px}
+  .chip-a{left:-8px}
+  .chip-b{right:-6px}
+}
+@media (max-width:980px){
+  .hero{padding:48px 0 56px}
+  .hero-in{grid-template-columns:minmax(0,1fr);gap:44px}
+  .hero-visual{max-width:520px}
+  .hero-copy h1{max-width:20ch}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g3{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cols{grid-template-columns:minmax(0,1fr)}
+  .cols>aside{position:static!important}
+  .article-layout{grid-template-columns:minmax(0,1fr);gap:28px}
+  .article-layout .toc{order:0;position:static}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .section{padding:60px 0}
+  .cta-band{padding:36px}
+}
+@media (max-width:760px){
+  .head-in{min-height:64px;gap:10px}
+  .nav{order:3;flex-basis:100%;padding-bottom:10px;margin-left:0}
+  .head-in{flex-wrap:wrap;padding-top:10px}
+  .head-cta{display:none}
+  .brand b{font-size:15px}
+  .brand small{font-size:12px}
+  .mark{width:38px;height:38px;border-radius:11px}
+  .hero{padding:36px 0 44px}
+  .hero-facts{gap:8px 18px}
+  .report{transform:none;padding:20px}
+  .float-chip{display:none}
+  .search{border-radius:var(--r-md);padding:8px 8px 8px 14px;flex-wrap:wrap}
+  .search input{flex-basis:100%;padding:8px 0}
+  .search .btn{width:100%}
+  .cta .btn{flex:1 1 auto}
+  .g2,.g3,.steps{grid-template-columns:minmax(0,1fr)}
+  .section{padding:48px 0}
+  .sec-head{margin-bottom:30px}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .toolbar{padding:12px}
+  .field.grow{flex-basis:100%}
+  .field{flex:1 1 auto}
+  .field select{max-width:none;width:100%}
+  .toolbar-count{margin-left:0}
+  .cta-band{flex-direction:column;align-items:flex-start;padding:30px 24px}
+  .cta-band-actions{width:100%}
+  .cta-band-actions .btn{flex:1 1 auto}
+  .foot-grid{grid-template-columns:1fr;gap:26px}
+  .foot-bottom{flex-direction:column;align-items:flex-start;gap:6px}
+  .article-layout{padding:32px 24px 56px}
+  .scale{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+  .scale .chip{font-size:11px;padding:8px 2px}
+  .q-card{padding:16px}
+  .cmp thead th,.cmp tbody td{padding:12px}
+}
+
+/* ---------- bảng thành thẻ trên điện thoại ---------- */
+@media (max-width:760px){
+  .tablewrap{border:0;background:transparent;box-shadow:none;overflow:visible;border-radius:0}
+  .tablewrap table{display:block}
+  .tablewrap thead{display:none}
+  .tablewrap tbody{display:grid;gap:12px}
+  .tablewrap tbody tr{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;background:#fff;border:1px solid var(--line);border-radius:var(--r-md);padding:16px;box-shadow:var(--sh-1)}
+  .tablewrap tbody tr:hover td{background:transparent}
+  .tablewrap tbody td{display:block;border:0;padding:0;text-align:left!important;min-width:0}
+  .tablewrap tbody td::before{content:attr(data-l);display:block;font:700 9px/1 var(--head);letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+  .tablewrap tbody td:first-child{grid-column:1/-1;border-bottom:1px solid var(--line);padding-bottom:10px}
+  .tablewrap tbody td:first-child::before{display:none}
+  .tablewrap tbody td[data-l=""]::before{display:none}
+  .tablewrap tbody td:last-child{grid-column:1/-1;display:flex;justify-content:flex-end;padding-top:4px}
+  .tablewrap tbody td:last-child::before{display:none}
+  .tablewrap tbody td .src{max-width:none}
+  .tablewrap tbody td.num{font-size:14px}
+  .tablewrap tbody tr td[colspan]{grid-column:1/-1}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+
+/* vung cham va co chu toi thieu tren di dong */
+@media (max-width:760px){
+  .brand{min-height:44px}
+  .nav a{min-height:44px;display:inline-flex;align-items:center;padding:0 13px}
+  .nav{flex-wrap:wrap;overflow:visible;gap:4px}
+  .search input{min-height:44px;padding:0}
+  .search .btn{min-height:44px}
+  .step-link{min-height:44px;display:inline-flex;align-items:center}
+  .site .brand{min-height:44px}
+  .brand small,.eyebrow,.tag,.post-tag,.step-time,.toc-title,
+  .kpi span,.stat span,.field label,.badge,.tier,.sec-title,
+  td .src,.report-row .price i,.site h4,td.nm small,.q-num{font-size:12px}
+  .field input,.field select{min-height:44px;padding:0}
+  .rowbtn{width:44px;height:44px}
+  .btn-sm{min-height:44px}
+  .chip,.btnchip{min-height:44px}
+  .toc a{min-height:44px;display:flex;align-items:center;padding:8px 0}
+  .scale .chip{white-space:normal;overflow:visible;text-overflow:clip;
+    line-height:1.2;padding:6px 3px;font-size:12px}
+}
