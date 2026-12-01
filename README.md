@@ -29,7 +29,7 @@ chạy được bằng cách mở `index.html` hoặc đặt lên GitHub Pages.
 ```
 
 Nguyên tắc: **số không đọc được từ trang của trường thì để trống**, không suy đoán.
-Trạng thái hiện tại: 8 dòng đối chiếu cả hai năm, phần còn lại là ước lượng có ghi rõ.
+Trạng thái hiện tại: 9 dòng đối chiếu cả hai năm, 3 dòng mới có 2025–2026 (UIT), 13 dòng còn lại là ước lượng có ghi rõ.
 
 Dữ liệu thô từng trường nằm ở `assets/data/nguon/<mã-trường>.txt` — URL, ngày đọc,
 nguyên văn con số, và ghi chú chỗ nào chưa chắc.
