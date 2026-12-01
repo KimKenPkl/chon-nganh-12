@@ -15,9 +15,30 @@
     max: '',
     diemMax: '',
     khoi: qs.get('khoi') || '',
+    pt: qs.get('pt') || '',
     chiV: false,
     sort: 'ten'
   };
+
+  /* ---- phuong thuc xet tuyen + diem danh gia + hoc bong (xettuyen.js) ---- */
+  var XT = (window.XETTUYEN && window.XETTUYEN.dong) || {};
+  var PTN = (window.XETTUYEN && window.XETTUYEN.pt) || {};
+  function xt(r) { return XT[r.m] || null; }
+  function ptCua(r) { var x = xt(r); return (x && x.pt) ? x.pt : []; }
+  function ptTen(k) { return PTN[k] || k; }
+  function ptShort(k) { return k === 'tn' ? 'TN' : k === 'hba' ? 'Học bạ' : k === 'dgnl-hn' ? 'ĐGNL HN' : k === 'dgnl-hcm' ? 'ĐGNL HCM' : k === 'dgtd' ? 'ĐGTD' : k === 'qte' ? 'Quốc tế' : k === 'nkn' ? 'Năng khiếu' : k; }
+  function dgText(x) {
+    if (!x || !x.dg) return '';
+    return Object.keys(x.dg).map(function (k) {
+      var v = x.dg[k];
+      return ptTen(k) + ': ~' + v[0] + '–' + v[1] + ' (ước lượng)';
+    }).join(' · ');
+  }
+  function dsPt() {
+    var dung = {};
+    H.ds().forEach(function (r) { ptCua(r).forEach(function (k) { dung[k] = 1; }); });
+    return Object.keys(PTN).filter(function (k) { return dung[k]; });
+  }
 
   /* ---- khoi thi / to hop: gan dong hoc phi voi nganh de loc theo to hop ---- */
   var TO = window.TO_HOP || [];
@@ -84,6 +105,7 @@
     if (loc.truong && r.t !== loc.truong) return false;
     if (loc.nhom && r.nhom !== loc.nhom) return false;
     if (loc.khoi && khoiCua(r).indexOf(loc.khoi) < 0) return false;
+    if (loc.pt && ptCua(r).indexOf(loc.pt) < 0) return false;
     if (loc.chiV && !(r.sa === 'v' && r.sb === 'v')) return false;
     if (loc.max === 'free') {
       if (!(r.b === 0 || r.a === 0)) return false;
@@ -141,10 +163,17 @@
     var on = H.co(i);
     var ten = r.n.indexOf(r.t) >= 0 ? r.n : r.n;
     var khoiTxt = khoiCua(r).join(' · ');
+    var x = xt(r);
+    var ptTxt = ptCua(r).map(ptShort).join(' · ');
+    var dgT = dgText(x);
+    var hbT = (x && x.hb) ? 'Học bổng/ưu đãi: ' + x.hb + ' (cần kiểm tra đề án tuyển sinh)' : '';
+    var tip = [dgT, hbT].filter(Boolean).join('\n');
     return '<tr>'
       + '<td class="nm">' + C.esc(ten)
       + '<small>' + C.esc(r.t) + ' · ' + C.esc(r.tinh) + '</small>'
       + (khoiTxt ? '<small class="khoi">Khối: ' + C.esc(khoiTxt) + '</small>' : '')
+      + (ptTxt ? '<small class="pt"' + (tip ? ' title="' + C.esc(tip) + '"' : '') + '>PT: ' + C.esc(ptTxt)
+        + (dgT ? ' ↗' : '') + '</small>' : '')
       + '</td>'
       + '<td class="num" data-l="2025–26">' + soTien(r.a) + '</td>'
       + '<td class="num" data-l="2026–27">' + soTien(r.b) + '</td>'
@@ -222,6 +251,10 @@
       + dsKhoi().map(function (t) {
           return '<option value="' + C.esc(t.ma) + '"' + (t.ma === loc.khoi ? ' selected' : '') + '>' + C.esc(nhanKhoi(t)) + '</option>';
         }).join('') + '</select></div>'
+      + '<div class="field"><label for="fp" title="Dùng khối/phương thức + học bổng, xem chi tiết khi rê chuột vào dòng PT">Phương thức</label><select id="fp"><option value="">tất cả phương thức</option>'
+      + dsPt().map(function (k) {
+          return '<option value="' + C.esc(k) + '"' + (k === loc.pt ? ' selected' : '') + '>' + C.esc(ptTen(k)) + '</option>';
+        }).join('') + '</select></div>'
       + '<div class="field"><label for="fm">Học phí</label><select id="fm">'
       + '<option value="">mọi mức</option>'
       + '<option value="20">≤ 20 tr</option>'
@@ -262,7 +295,9 @@
       + 'phương thức xét điểm thi tốt nghiệp THPT, thang 30, đọc từ bảng công bố của trường; dấu — nghĩa là '
       + 'chưa đọc được từ trang trường, không phải trường không lấy điểm. Bấm dấu + để đưa một dòng vào '
       + 'phiếu tư vấn. Bộ lọc “Khối xét tuyển” dựa trên tổ hợp công bố của ngành; mỗi trường có thể '
-      + 'công bố tổ hợp riêng — luôn đối chiếu đề án tuyển sinh trước khi chọn.</p>'
+      + 'công bố tổ hợp riêng — luôn đối chiếu đề án tuyển sinh trước khi chọn. Dòng “PT” liệt kê phương thức '
+      + 'xét tuyển; dấu ↗ nghĩa là trường có thêm điểm thi đánh giá năng lực/tư duy (rê chuột để xem khoảng điểm) '
+      + 'và chính sách học bổng — đều là ước lượng, cần kiểm tra đề án tuyển sinh.</p>'
       + '</div>'
       + '<div id="chon-bar"></div>';
 
@@ -274,12 +309,17 @@
       if (loc.khoi) { var u = new URLSearchParams(window.location.search); u.set('khoi', loc.khoi); history.replaceState(null, '', '?' + u.toString()); }
       veThan();
     });
+    document.getElementById('fp').addEventListener('change', function (e) {
+      loc.pt = e.target.value;
+      if (loc.pt) { var u2 = new URLSearchParams(window.location.search); u2.set('pt', loc.pt); history.replaceState(null, '', '?' + u2.toString()); }
+      veThan();
+    });
     document.getElementById('fm').addEventListener('change', function (e) { loc.max = e.target.value; veThan(); });
     document.getElementById('fd').addEventListener('change', function (e) { loc.diemMax = e.target.value; veThan(); });
     document.getElementById('fs').addEventListener('change', function (e) { loc.sort = e.target.value; veThan(); });
     document.getElementById('cv').addEventListener('change', function (e) { loc.chiV = e.target.checked; veThan(); });
     document.getElementById('xoa-loc').addEventListener('click', function () {
-      loc = { q: '', truong: '', nhom: '', max: '', diemMax: '', khoi: '', chiV: false, sort: 'ten' };
+      loc = { q: '', truong: '', nhom: '', max: '', diemMax: '', khoi: '', pt: '', chiV: false, sort: 'ten' };
       history.replaceState(null, '', location.pathname);
       ve();
     });

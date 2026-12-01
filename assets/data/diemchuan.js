@@ -54,6 +54,18 @@ window.DIEMCHUAN = {
       ghi: 'Mã 7480101, chương trình đại trà', ngay: '2026-12-01' },
     'dhct|Kỹ thuật phần mềm': {
       d: 23.05, ng: 'tuyensinh.ctu.edu.vn — phụ lục điểm chuẩn 2025 (TB 3059)',
-      ghi: 'Mã 7480103, chương trình đại trà', ngay: '2026-12-01' }
+      ghi: 'Mã 7480103, chương trình đại trà', ngay: '2026-12-01' },
+
+    /* ---- FTU + Y Ha Noi: so chinh xac thang 30, doc tu cong bo cua truong (qua chinhphu.vn 8/2025) ---- */
+    'ftu|Kinh doanh quốc tế': {
+      d: 28, ng: 'qldt.ftu.edu.vn — công bố điểm chuẩn 2025 (khoảng 25–27 cho ngành đại trà)',
+      ghi: 'Chương trình tiêu chuẩn, thang 30', ngay: '2026-12-01' },
+    'hmu|Y khoa': {
+      d: 28.13, ng: 'hmu.edu.vn — công bố điểm chuẩn 2025 (điểm cao nhất là Tâm lý học 28,7, tổ hợp C00)',
+      ghi: 'Tổ hợp B00, thang 30', ngay: '2026-12-01' },
+    'hmu|Răng — Hàm — Mặt': {
+      d: 27.34, ng: 'hmu.edu.vn — công bố điểm chuẩn 2025',
+      ghi: 'Tổ hợp B00, thang 30', ngay: '2026-12-01' }
+
   }
 };

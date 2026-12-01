@@ -292,6 +292,7 @@ td.num{text-align:right;font-family:var(--mono);font-size:14px;white-space:nowra
 td.nm{font-family:var(--head);font-weight:600;color:var(--ink);min-width:220px}
 td.nm small{display:block;font-family:var(--body);font-weight:500;font-size:12.5px;color:var(--muted);margin-top:3px}
 td.nm small.khoi{color:var(--blue-700);font-weight:600}
+td.nm small.pt{color:var(--ink-2);cursor:help}
 td .src{display:block;margin-top:6px;font:500 12px/1.4 var(--body);color:var(--muted);max-width:230px}
 .money{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
 .up{color:var(--bad)}
