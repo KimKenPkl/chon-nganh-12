@@ -142,3 +142,16 @@ window.TRUONG.push(
 { m:'blu', t:'Đại học Bạc Liêu', tinh:'Bạc Liêu', loai:'c', muc:3, hp:[13,22], tang:6, st:'u', ng:['cntt','nn-anh','nong','thuy','tscn','kt','qtkd','supham'] },
 { m:'tvu', t:'Đại học Trà Vinh', tinh:'Trà Vinh', loai:'c', muc:3, hp:[13,22], tang:6, st:'u', ng:['cntt','nn-anh','nong','thuy','tscn','kt','qtkd','supham'] }
 );
+
+/* ==== bo sung: he thong DH Da Nang + truong tai Da Nang ==== */
+window.TRUONG.push(
+{ m:'dds', t:'ĐH Sư phạm - ĐH Đà Nẵng', t2:'UED', tinh:'Đà Nẵng', loai:'c', muc:2, hp:[14,24], tang:6, st:'u', ng:['supham','gdhoc','stem','tamly','toan','ly','hoa','sinh','nn-anh','xh','gdmn','gdso'] },
+{ m:'ddf', t:'ĐH Ngoại ngữ - ĐH Đà Nẵng', t2:'UFL', tinh:'Đà Nẵng', loai:'c', muc:2, hp:[16,26], tang:6, st:'u', ng:['nn-anh','nn-nhat','nn-trung','nn-han','nn-phap','nn-duc','qhqt','supham'] },
+{ m:'utd', t:'ĐH Kỹ thuật - ĐH Đà Nẵng', t2:'UTE-UD', tinh:'Đà Nẵng', loai:'c', muc:2, hp:[18,28], tang:7, st:'u', ng:['cntt','ktpm','khdl','dt','tdh','ck','oto','xd','robot','iot','nltt','bd'] }
+);
+window.TRUONG.push(
+{ m:'ktd', t:'Đại học Kiến trúc Đà Nẵng', t2:'KTD', tinh:'Đà Nẵng', loai:'c', muc:2, hp:[18,30], tang:7, st:'u', ng:['kientruc','noithat','canhquan','xd','dtvt'] },
+{ m:'dtt', t:'ĐH Thể dục Thể thao Đà Nẵng', t2:'TTD', tinh:'Đà Nẵng', loai:'c', muc:2, hp:[12,20], tang:5, st:'u', ng:['thethao'] },
+{ m:'ddy', t:'Khoa Y Dược - ĐH Đà Nẵng', t2:'DDY', tinh:'Đà Nẵng', loai:'c', muc:2, hp:[30,48], tang:8, st:'u', ng:['yk','duoc','dh','rhm'] },
+{ m:'dda', t:'ĐH Công nghệ Đông Á', t2:'DDA', tinh:'Đà Nẵng', loai:'t', muc:2, hp:[45,70], tang:8, st:'u', ng:['cntt','ktpm','khdl','ai','robot','dt','tdh','qtkd','nn-anh','nn-nhat'] }
+);

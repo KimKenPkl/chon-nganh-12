@@ -1,7 +1,7 @@
 /* ---------- hero ---------- */
 .hero{position:relative;overflow:hidden;padding:64px 0 72px;background:
   radial-gradient(900px 420px at 84% -10%,rgba(245,179,1,.10),transparent 62%),
-  radial-gradient(720px 400px at 6% 6%,rgba(91,75,240,.07),transparent 62%),
+  radial-gradient(720px 400px at 6% 6%,rgba(14,128,116,.07),transparent 62%),
   var(--paper)}
 .hero::before{content:"";position:absolute;inset:0;pointer-events:none;
   background-image:linear-gradient(rgba(35,32,25,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(35,32,25,.04) 1px,transparent 1px);

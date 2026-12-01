@@ -118,6 +118,13 @@ window.XETTUYEN = {
     'agu': { st:'u', pt:['tn','hba'] },
     'dainam': { st:'u', pt:['hba','tn','dgnl-hn'], hb:'Học bổng tài năng đến 100%; khuyến khích 30–50%.' },
     'blu': { st:'u', pt:['tn','hba'] },
-    'tvu': { st:'u', pt:['tn','hba'] }
+    'tvu': { st:'u', pt:['tn','hba'] },
+    'dds': { st:'u', pt:['tn','hba','dgnl-hn'], dg:{ 'dgnl-hn':[75,110] }, hb:'Hỗ trợ sinh viên sư phạm theo chính sách nhà nước.' },
+    'ddf': { st:'u', pt:['tn','hba','dgnl-hn'], dg:{ 'dgnl-hn':[75,115] } },
+    'utd': { st:'u', pt:['tn','hba','dgnl-hn'], dg:{ 'dgnl-hn':[75,110] }, hb:'Học bổng tài năng cho thí sinh điểm cao.' },
+    'ktd': { st:'u', pt:['tn','hba','nkn'], hb:'Học bổng tài năng theo bài thi năng khiếu.' },
+    'dtt': { st:'u', pt:['nkn','tn'] },
+    'ddy': { st:'u', pt:['tn','hba'] },
+    'dda': { st:'u', pt:['hba','tn','dgnl-hcm'], dg:{ 'dgnl-hcm':[450,700] }, hb:'Học bổng khuyến khích 25–100% theo học bạ.' }
   }
 };

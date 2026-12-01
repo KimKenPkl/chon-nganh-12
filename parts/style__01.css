@@ -2,11 +2,11 @@
    Chọn Ngành 12 — nền sáng, xanh tin cậy, chữ Việt rõ
    ========================================================================== */
 :root{
-  --blue:#5B4BF0;
-  --blue-600:#4638D6;
-  --blue-700:#372BB0;
-  --blue-50:#F3F2FF;
-  --blue-100:#E4E1FF;
+  --blue:#0E8074;
+  --blue-600:#0B6B60;
+  --blue-700:#084F47;
+  --blue-50:#EDF7F5;
+  --blue-100:#D2EBE6;
   --sky:#22B8CF;
   --ink:#1B2733;
   --ink-2:#33414F;
@@ -36,8 +36,8 @@
   --r-sm:12px;
   --r-pill:999px;
   --sh-1:0 1px 2px rgba(55,43,176,.05);
-  --sh-2:0 18px 44px -26px rgba(70,56,214,.20);
-  --sh-3:0 34px 80px -34px rgba(70,56,214,.25);
+  --sh-2:0 18px 44px -26px rgba(11,107,96,.18);
+  --sh-3:0 34px 80px -34px rgba(11,107,96,.24);
   --head:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
   --body:"Montserrat",system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
@@ -62,7 +62,7 @@ a:hover{text-decoration:underline}
 img{max-width:100%}
 hr{border:0;border-top:1px solid var(--line);margin:0}
 ::selection{background:var(--blue-100);color:var(--ink)}
-:focus-visible{outline:3px solid rgba(91,75,240,.35);outline-offset:2px;border-radius:8px}
+:focus-visible{outline:3px solid rgba(14,128,116,.32);outline-offset:2px;border-radius:8px}
 
 .wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 24px}
 .skip{position:absolute;left:0;top:0;clip-path:inset(50%);white-space:nowrap;padding:14px 18px;border-radius:0 0 12px 0;background:var(--ink);color:#fff;z-index:99;font:600 15px var(--head)}
@@ -80,7 +80,7 @@ hr{border:0;border-top:1px solid var(--line);margin:0}
 .head-in{display:flex;align-items:center;gap:18px;min-height:74px}
 .brand{display:flex;align-items:center;gap:11px;text-decoration:none;flex:none}
 .brand:hover{text-decoration:none}
-.mark{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,#6D5BFF,#4638D6);color:#fff;box-shadow:0 10px 20px -10px rgba(91,75,240,.40);flex:none}
+.mark{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,#18A395,#0B6B60);color:#fff;box-shadow:0 10px 20px -10px rgba(14,128,116,.40);flex:none}
 .mark svg{width:23px;height:23px}
 .brand b{display:block;font:800 17.5px/1.15 var(--head);color:var(--ink);letter-spacing:-.02em}
 .brand small{display:block;margin-top:2px;font:600 12px/1.2 var(--body);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
@@ -95,8 +95,8 @@ hr{border:0;border-top:1px solid var(--line);margin:0}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 20px;border-radius:var(--r-pill);border:2px solid var(--ink);background:var(--paper);color:var(--ink);font:700 14.5px/1 var(--head);letter-spacing:.01em;cursor:pointer;text-decoration:none;box-shadow:var(--pop-sm);transition:transform .16s var(--ease),box-shadow .16s var(--ease),background .16s;white-space:nowrap}
 .btn:hover{text-decoration:none;transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink)}
 .btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
-.btn-primary{background:linear-gradient(180deg,#6D5BFF,#5B4BF0);color:#fff}
-.btn-primary:hover{background:linear-gradient(180deg,#7C6DFF,#5B4BF0)}
+.btn-primary{background:linear-gradient(180deg,#18A395,#0E8074);color:#fff}
+.btn-primary:hover{background:linear-gradient(180deg,#25B2A2,#0E8074)}
 .btn-ghost{background:var(--paper);color:var(--blue-700)}
 .btn-ghost:hover{background:var(--blue-100)}
 .btn-light{background:#fff;border-color:#fff;color:var(--blue-700)}

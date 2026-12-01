@@ -108,12 +108,12 @@ td .src{display:block;margin-top:6px;font:500 12px/1.4 var(--body);color:var(--m
 .scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
 .scale .chip{padding:9px 6px;font-size:12.5px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .progress{height:8px;background:var(--soft-2);border-radius:var(--r-pill);overflow:hidden;margin:0 0 20px}
-.progress i{display:block;height:100%;background:linear-gradient(90deg,#5B4BF0,#22B8CF);border-radius:inherit;transition:width .3s var(--ease)}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,#0E8074,#2BB673);border-radius:inherit;transition:width .3s var(--ease)}
 .code-big{font:700 46px/1 var(--mono);letter-spacing:.02em;color:var(--ink);margin:0 0 8px}
 .bar-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px;font-size:14px}
 .bar-track{height:9px;background:var(--soft-2);border-radius:var(--r-pill);overflow:hidden;margin-bottom:14px}
 .bar-track i{display:block;height:100%;border-radius:inherit;background:var(--line-2)}
-.bar-track i.hot{background:linear-gradient(90deg,#5B4BF0,#22B8CF)}
+.bar-track i.hot{background:linear-gradient(90deg,#0E8074,#2BB673)}
 .bar-track i.warm{background:var(--ink-2)}
 
 /* ---------- ghi chú ---------- */

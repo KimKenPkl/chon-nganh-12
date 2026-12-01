@@ -28,7 +28,7 @@ window.TRUONG.forEach((t) => {
 const alias = {
   bkhhcm: 'QSB', uit: 'QSC', khtnhn: 'QHT', khtnhcm: 'QST', ussh: 'QHX', ulis: 'QHF',
   dhnl: 'NLS', hvct: 'HAH', bkdn: 'DDK', due: 'DDQ', hcmute: 'SPK', 'ou-hcm': 'MBS',
-  hiu: 'DHB', mdu: 'EIU', dhh: 'HHA'
+  hiu: 'DHB', mdu: 'EIU', dhh: 'HHA', dds: 'DDS', ddf: 'DDF', ktd: 'KTD', dtt: 'TTD', ddy: 'DDY', dda: 'DDA'
 };
 Object.keys(alias).forEach((m) => {
   const e = entries.find((x) => x.code === alias[m]);
