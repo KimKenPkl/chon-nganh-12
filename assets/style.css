@@ -621,6 +621,9 @@ td small + small{margin-top:2px}
 .market-head h1{font:800 clamp(27px,3vw,36px)/1.15 var(--head);letter-spacing:-.035em;color:var(--m-ink);margin:0 0 7px}
 .market-head p{color:#d4deed;margin:0;font-size:15px;max-width:75ch}
 .market-head .market-updated{font-size:12px;color:var(--m-muted);margin-top:7px}
+.market-period{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:13px}
+.market-period label{color:var(--m-muted);font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.market-period select{max-width:100%;min-height:36px;padding:0 34px 0 11px;border:1px solid #40516c;border-radius:8px;background:#101a2c;color:#e6edf7;font:500 12px var(--head)}
 .market-stats{display:flex;gap:24px;flex-wrap:wrap;margin-top:16px;color:var(--m-muted);font-size:12px}
 .market-stats span{display:flex;gap:6px;align-items:baseline}
 .market-stats b{font:700 14px var(--mono);color:var(--m-ink)}
@@ -702,6 +705,8 @@ td small + small{margin-top:2px}
   .market-head{padding:20px 0 14px}
   .market-head h1{font-size:25px}
   .market-head p{font-size:13px;line-height:1.6}
+  .market-period{align-items:stretch;flex-direction:column;gap:5px}
+  .market-period select{width:100%;font-size:11px}
   .market-stats{gap:7px 15px;margin-top:12px}
   .market-stats span{font-size:10px}
   .market-stats b{font-size:12px}
@@ -732,6 +737,8 @@ td small + small{margin-top:2px}
 .market-head,.market-controls{background:var(--paper)}
 .market-head p{color:var(--text)}
 .market-head .market-updated,.market-stats{color:var(--muted)}
+.market-period label{color:var(--muted)}
+.market-period select{border-color:var(--line-2);background:#fff;color:var(--ink)}
 .market-stats b{color:var(--ink)}
 .market-tabs{background:var(--paper);border-color:var(--line)}
 .market-tabs button{color:var(--muted)}

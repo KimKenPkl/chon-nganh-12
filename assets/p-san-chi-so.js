@@ -9,14 +9,39 @@
   var G = window.NGANH || [];
   var T = window.TRUONG || [];
   var D = window.DIEMCHUAN ? window.DIEMCHUAN.dong : {};
+  var HIST = window.DIEMCHUAN_LICHSU || { nhom: [], dong: [] };
   var N = window.NHOM_NGANH || [];
-  var Dnam = window.DIEMCHUAN ? window.DIEMCHUAN.nam : '—';
-  var Dpt = window.DIEMCHUAN ? window.DIEMCHUAN.pt : 'Chưa rõ phương thức';
-  var Dthang = window.DIEMCHUAN ? window.DIEMCHUAN.thang : '—';
-  var safeScores = Object.keys(D).map(function (k) {
-    var p = k.split('|');
-    return { school: p[0], major: p.slice(1).join('|'), score: D[k].d, source: D[k] };
-  }).filter(function (x) { return isFinite(x.score); });
+  var cohorts = (HIST.nhom || []).slice();
+  if (!cohorts.some(function (x) { return x.key === '2025|thpt|30'; })) {
+    cohorts.push({ key: '2025|thpt|30', nam: 2025, method: 'thpt', pt: 'Xét điểm thi tốt nghiệp THPT', thang: 30 });
+  }
+  if (!cohorts.some(function (x) { return x.key === '2025|phuong_thuc_100_hmu|30'; })) {
+    cohorts.push({ key: '2025|phuong_thuc_100_hmu|30', nam: 2025, method: 'phuong_thuc_100_hmu', pt: 'Phương thức 100 — Đại học Y Hà Nội', thang: 30 });
+  }
+  var params = new URLSearchParams(window.location.search);
+  var cohortKey = params.get('cohort') || '2025|thpt|30';
+  if (!cohorts.some(function (x) { return x.key === cohortKey; })) cohortKey = '2025|thpt|30';
+  var cohort = cohorts.filter(function (x) { return x.key === cohortKey; })[0];
+  var Dnam = String(cohort.nam);
+  var Dpt = cohort.pt;
+  var Dthang = cohort.thang;
+  var historySchoolIds = ['bkhhn', 'neu', 'uit'];
+  var safeScores = (HIST.dong || []).filter(function (x) { return x.cohort === cohortKey; }).map(function (x) {
+    return { school: x.truong, major: x.nganh, score: x.diem, code: x.maNganh, groups: x.toHop, year: x.nam, method: x.pt,
+      scale: x.thang, source: { ng: 'Thông báo tuyển sinh chính thức — ' + x.maTruong, url: x.url, ghi: x.ghi,
+        pt: x.pt, thang: x.thang, nam: x.nam, credit: 'diem-chuan-vn · CC BY 4.0' } };
+  });
+  if (cohortKey === '2025|thpt|30' || cohortKey === '2025|phuong_thuc_100_hmu|30') {
+    Object.keys(D).forEach(function (k) {
+      var p = k.split('|');
+      var isHmu = p[0] === 'hmu';
+      if ((cohortKey === '2025|thpt|30' && (historySchoolIds.indexOf(p[0]) >= 0 || isHmu))
+          || (cohortKey === '2025|phuong_thuc_100_hmu|30' && !isHmu) || !isFinite(D[k].d)) return;
+      safeScores.push({ school: p[0], major: p.slice(1).join('|'), score: D[k].d, year: 2025, method: Dpt, scale: 30,
+        source: { ng: D[k].ng, url: D[k].url, ghi: D[k].ghi, pt: Dpt, thang: 30, nam: 2025 } });
+    });
+  }
+  safeScores = safeScores.filter(function (x) { return isFinite(x.score); });
 
   function key(s) {
     return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
@@ -60,7 +85,7 @@
   var schoolRows = T.map(function (t) {
     var scores = safeScores.filter(function (x) { return x.school === t.m; });
     var majors = unique(t.ng || []);
-    var matched = scores.map(function (x) { return { name: x.major, score: x.score, source: x.source }; });
+    var matched = scores.map(function (x) { return { name: x.major, score: x.score, source: x.source, code: x.code, groups: x.groups, year: x.year, method: x.method, scale: x.scale }; });
     var range = scoreRange(scores);
     return {
       id: t.m, code: codeFor(t), name: t.t, city: t.tinh || 'Chưa rõ', type: cleanType(t),
@@ -78,7 +103,7 @@
     return {
       id: g.ma, code: String(g.ma).slice(0, 3).toUpperCase(), name: g.ten,
       group: groupName(g.nhom), groupId: g.nhom, schools: unique(relatedSchools.map(function (t) { return t.m; })),
-      scores: records.map(function (x) { return { school: getSchool(x.school), score: x.score, source: x.source }; }),
+      scores: records.map(function (x) { return { school: getSchool(x.school), score: x.score, source: x.source, code: x.code, groups: x.groups, year: x.year, method: x.method, scale: x.scale }; }),
       min: records.length ? Math.min.apply(null, records.map(function (x) { return x.score; })) : null,
       max: records.length ? Math.max.apply(null, records.map(function (x) { return x.score; })) : null,
       scoreCount: records.length,
@@ -95,7 +120,7 @@
         scores: [], min: null, max: null, scoreCount: 0, count: 0, raw: null };
       majorRows.push(row);
     }
-    row.scores.push({ school: school, score: x.score, source: x.source });
+    row.scores.push({ school: school, score: x.score, source: x.source, code: x.code, groups: x.groups, year: x.year, method: x.method, scale: x.scale });
     if (school && row.schools.indexOf(school.m) < 0) row.schools.push(school.m);
     row.min = row.min == null ? x.score : Math.min(row.min, x.score);
     row.max = row.max == null ? x.score : Math.max(row.max, x.score);
@@ -113,7 +138,7 @@
       row.groups.push(groupName(g.nhom));
       row.schools = row.schools.concat(T.filter(function (t) { return (t.ng || []).indexOf(g.ma) >= 0; }).map(function (t) { return t.m; }));
       safeScores.filter(function (x) { var mapped = majorForScore(x); return mapped && mapped.ma === g.ma; }).forEach(function (x) {
-        row.scores.push({ school: getSchool(x.school), score: x.score, source: x.source });
+        row.scores.push({ school: getSchool(x.school), score: x.score, source: x.source, code: x.code, groups: x.groups, year: x.year, method: x.method, scale: x.scale });
       });
     });
   });
@@ -141,7 +166,18 @@
     + '<div class="market-head"><div class="market-inner">'
     + '<h1 id="market-title">Sàn chỉ số tuyển sinh</h1>'
     + '<p>Tra cứu điểm chuẩn đã có nguồn theo trường, ngành và các ngành học dẫn đến nghề nghiệp.</p>'
-    + '<p class="market-updated">Điểm chuẩn đang có: năm ' + C.esc(Dnam) + ' · ' + C.esc(Dpt) + ' · thang ' + C.esc(Dthang) + ' · ' + safeScores.length + ' mốc có nguồn</p>'
+    + '<div class="market-period"><label for="market-cohort">Năm · phương thức · thang điểm</label><select id="market-cohort" data-cohort>'
+    + cohorts.slice().sort(function (a, b) {
+      if (a.nam !== b.nam) return b.nam - a.nam;
+      if (a.method !== b.method) return a.method === 'thpt' ? -1 : b.method === 'thpt' ? 1 : a.pt.localeCompare(b.pt, 'vi');
+      return a.thang - b.thang || a.pt.localeCompare(b.pt, 'vi');
+    }).map(function (x) {
+      var count = (HIST.dong || []).filter(function (r) { return r.cohort === x.key; }).length;
+      if (x.key === '2025|phuong_thuc_100_hmu|30') count += Object.keys(D).filter(function (k) { return k.indexOf('hmu|') === 0 && isFinite(D[k].d); }).length;
+      return '<option value="' + C.esc(x.key) + '"' + (x.key === cohortKey ? ' selected' : '') + '>' + C.esc(x.nam + ' · ' + x.pt + ' · thang ' + x.thang + ' (' + count + ' mốc)') + '</option>';
+    }).join('')
+    + '</select></div>'
+    + '<p class="market-updated">Đang xem: năm ' + C.esc(Dnam) + ' · ' + C.esc(Dpt) + ' · thang ' + C.esc(Dthang) + ' · ' + safeScores.length + ' mốc có nguồn</p>'
     + kpiMarkup + '</div></div>'
     + '<nav class="market-tabs" aria-label="Chọn bảng dữ liệu">'
     + '<button type="button" data-mode="school" aria-pressed="true">Trường</button>'
@@ -160,12 +196,12 @@
     + '<div class="market-inner market-table-area"><div class="market-result" data-result aria-live="polite"></div>'
     + '<div class="market-table-scroll"><table class="market-table"><thead data-head></thead><tbody data-body></tbody></table></div>'
     + '<p class="market-footnote" data-footnote></p></div>'
-    + '<div class="market-inner market-method"><strong>Về dữ liệu:</strong> Điểm chuẩn hiển thị theo dữ liệu đã ghi nhận cho từng ngành/trường, không quy đổi khác phương thức hoặc thang điểm. Khoảng điểm là mức thấp nhất–cao nhất trong các ngành hoặc mốc đã có nguồn, không phải điểm trung bình hay dự báo khả năng trúng tuyển. Dấu “—” là chưa có dữ liệu trong bộ dữ liệu hiện tại. Danh sách ngành và nghề liên quan dùng danh mục La Bàn 12.</div>'
+    + '<div class="market-inner market-method"><strong>Về dữ liệu:</strong> Mỗi lựa chọn chỉ hiển thị cùng năm, phương thức và thang điểm; không quy đổi hoặc so sánh chéo. Riêng NEU từ 2025 là điểm quy đổi tương đương áp dụng cho các phương thức, không phải điểm THPT gốc. Dữ liệu lịch sử của BKA, NEU và UIT được tổng hợp từ <a href="https://github.com/HongTin2104/diem-chuan-vn" target="_blank" rel="noopener noreferrer">diem-chuan-vn</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>); từng mốc dẫn tới thông báo trường, trường là nơi công bố gốc. La Bàn 12 ghi nhận và trình bày lại dữ liệu, không bảo đảm không có lỗi chép. Đây chưa phải dữ liệu bao phủ toàn quốc. Khoảng điểm là mức thấp nhất–cao nhất, không phải điểm trung bình hay dự báo đỗ. Dấu “—” là chưa có dữ liệu trong bộ hiện tại. Danh mục ngành/nghề liên quan do La Bàn 12 xây dựng.</div>'
     + '</section>';
 
   var modes = {
-    school: { rows: schoolRows, labels: ['Mã / tên trường', 'Khoảng điểm ' + Dnam, 'Số mốc', 'Số ngành'], sorts: ['name', 'min', 'scoreCount', 'count'] },
-    major: { rows: majorRows, labels: ['Mã / tên ngành', 'Khoảng điểm ' + Dnam, 'Số mốc', 'Số trường'], sorts: ['name', 'min', 'scoreCount', 'count'] },
+    school: { rows: schoolRows, labels: ['Mã / tên trường', 'Khoảng điểm', 'Số mốc', 'Số ngành'], sorts: ['name', 'min', 'scoreCount', 'count'] },
+    major: { rows: majorRows, labels: ['Mã / tên ngành', 'Khoảng điểm', 'Số mốc', 'Số trường'], sorts: ['name', 'min', 'scoreCount', 'count'] },
     job: { rows: jobRows, labels: ['Nghề nghiệp', 'Số ngành liên quan'], sorts: ['name', 'count'] }
   };
   function escape(s) { return C.esc(String(s == null ? '' : s)); }
@@ -223,8 +259,11 @@
     var s = item.source || {};
     return '<li><span><b>' + escape(item.name || (item.school && item.school.t) || 'Ngành') + '</b>'
       + (item.school ? '<small>' + escape(item.school.t) + '</small>' : '')
-      + '<small>Năm ' + escape(Dnam) + ' · ' + escape(s.pt || Dpt) + ' · thang ' + escape(Dthang) + '</small>'
-      + '<small>Nguồn: ' + (s.url ? '<a class="market-source-link" href="' + escape(s.url) + '" target="_blank" rel="noopener noreferrer">' + escape(s.ng || s.nguon || 'Mở thông báo gốc') + ' ↗</a>' : escape(s.ng || s.nguon || 'Chưa ghi nguồn')) + '</small>'
+      + '<small>Năm ' + escape(item.year || s.nam || Dnam) + ' · ' + escape(item.method || s.pt || Dpt) + ' · thang ' + escape(item.scale || s.thang || Dthang) + '</small>'
+      + '<small>Nguồn trường: ' + (s.url ? '<a class="market-source-link" href="' + escape(s.url) + '" target="_blank" rel="noopener noreferrer">' + escape(s.ng || s.nguon || 'Mở thông báo gốc') + ' ↗</a>' : escape(s.ng || s.nguon || 'Chưa ghi nguồn')) + '</small>'
+      + (s.credit ? '<small>Dữ liệu: ' + escape(s.credit) + '</small>' : '')
+      + (item.code ? '<small>Mã ngành/chương trình: ' + escape(item.code) + '</small>' : '')
+      + (item.groups ? '<small>Tổ hợp/nhóm xét gốc: ' + escape(item.groups) + '</small>' : '')
       + (s.ghi ? '<small>' + escape(s.ghi) + '</small>' : '') + '</span>'
       + '<strong>' + (isFinite(item.score) ? item.score.toLocaleString('vi-VN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '—') + '</strong></li>';
   }
@@ -233,7 +272,7 @@
     return '<details class="market-row-detail"><summary>Xem chi tiết <span>' + items.length + '</span></summary><ul>' + items.map(detailScoreLine).join('') + '</ul></details>';
   }
   function schoolCell(x) {
-    var scoreDetails = x.scores.map(function (p) { return { name: p.name, score: p.score, source: p.source }; });
+    var scoreDetails = x.scores.map(function (p) { return { name: p.name, score: p.score, source: p.source, code: p.code, groups: p.groups, year: p.year, method: p.method, scale: p.scale }; });
     var majorList = '<p class="market-major-list">' + (x.majors.length ? x.majors.map(escape).join(' · ') : 'Chưa có ngành trong danh mục') + '</p>';
     var link = window.TS247 && window.TS247[x.id] ? '<a class="market-outlink" href="' + escape(window.TS247[x.id]) + '" target="_blank" rel="noopener noreferrer">Xem trang tổng hợp Tuyensinh247 ↗</a>' : '';
     return '<td class="market-name"><span class="market-code">' + escape(x.code) + '</span><b>' + escape(x.name) + '</b>'
@@ -243,7 +282,7 @@
       + (x.scores.length ? '<div class="market-detail-links">' + link + '</div>' : '') + '</details></td>';
   }
   function majorCell(x) {
-    var details = x.scores.map(function (p) { return { name: p.school ? p.school.t : 'Trường chưa khớp danh mục', score: p.score, source: p.source }; });
+    var details = x.scores.map(function (p) { return { name: p.school ? p.school.t : 'Trường chưa khớp danh mục', score: p.score, source: p.source, code: p.code, groups: p.groups, year: p.year, method: p.method, scale: p.scale }; });
     return '<td class="market-name"><span class="market-code">' + escape(x.code) + '</span><b>' + escape(x.name) + '</b><small>' + escape(x.group) + ' · ' + x.count + ' trường trong danh mục</small>'
       + detailBlock(details, 'Chưa có điểm chuẩn ngành này trong dữ liệu.') + '</td>';
   }
@@ -276,7 +315,7 @@
     document.querySelector('[data-head]').innerHTML = head;
     document.querySelector('[data-body]').innerHTML = visible.length ? visible.map(rowMarkup).join('')
       : '<tr><td class="market-empty" colspan="' + config.labels.length + '"><b>Không tìm thấy kết quả</b><span>Thử đổi từ khóa hoặc xoá bớt bộ lọc.</span></td></tr>';
-    document.querySelector('[data-result]').innerHTML = '<span>Hiển thị <b>' + visible.length.toLocaleString('vi-VN') + '</b> / ' + results.length.toLocaleString('vi-VN') + ' kết quả</span><span>Điểm chuẩn năm ' + escape(Dnam) + '</span>';
+    document.querySelector('[data-result]').innerHTML = '<span>Hiển thị <b>' + visible.length.toLocaleString('vi-VN') + '</b> / ' + results.length.toLocaleString('vi-VN') + ' kết quả</span><span>Mốc điểm: ' + escape(Dnam) + ' · thang ' + escape(Dthang) + '</span>';
     var more = document.querySelector('[data-load-more]');
     if (more) more.remove();
     if (visible.length < results.length) {
@@ -306,6 +345,12 @@
     buildFilters(); renderTable();
   }
 
+  el.addEventListener('change', function (event) {
+    if (!event.target.matches('[data-cohort]')) return;
+    var next = new URL(window.location.href);
+    next.searchParams.set('cohort', event.target.value);
+    window.location.href = next.toString();
+  });
   el.addEventListener('click', function (event) {
     var mode = event.target.closest('[data-mode]');
     if (mode) { state.mode = mode.getAttribute('data-mode'); renderPanel(); return; }
