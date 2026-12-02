@@ -152,9 +152,10 @@
   });
 
   var state = { mode: 'school', query: '', status: 'all', city: '', kind: '', group: '', sort: 'min', direction: -1, limit: 50 };
+  var scoreContext = ' · năm ' + Dnam + ' · thang ' + Dthang;
   var kpiMarkup = '<div class="market-stats" aria-label="Tổng quan dữ liệu">'
     + '<span><b>' + T.length + '</b> trường</span><span><b>' + G.length + '</b> ngành</span>'
-    + '<span><b>' + jobRows.length + '</b> nghề</span><span><b>' + safeScores.length + '</b> mốc điểm chuẩn có nguồn ' + C.esc(Dnam) + '</span></div>';
+    + '<span><b>' + jobRows.length + '</b> nghề</span><span><b>' + safeScores.length + '</b> mốc điểm chuẩn có nguồn' + C.esc(scoreContext) + '</span></div>';
 
   var tickerItems = safeScores.slice().sort(function (a, b) { return b.score - a.score; }).slice(0, 8).map(function (x) {
     var t = getSchool(x.school);
@@ -200,8 +201,8 @@
     + '</section>';
 
   var modes = {
-    school: { rows: schoolRows, labels: ['Mã / tên trường', 'Khoảng điểm', 'Số mốc', 'Số ngành'], sorts: ['name', 'min', 'scoreCount', 'count'] },
-    major: { rows: majorRows, labels: ['Mã / tên ngành', 'Khoảng điểm', 'Số mốc', 'Số trường'], sorts: ['name', 'min', 'scoreCount', 'count'] },
+    school: { rows: schoolRows, labels: ['Mã / tên trường', 'Khoảng điểm' + scoreContext, 'Số mốc', 'Số ngành'], sorts: ['name', 'min', 'scoreCount', 'count'] },
+    major: { rows: majorRows, labels: ['Mã / tên ngành', 'Khoảng điểm' + scoreContext, 'Số mốc', 'Số trường'], sorts: ['name', 'min', 'scoreCount', 'count'] },
     job: { rows: jobRows, labels: ['Nghề nghiệp', 'Số ngành liên quan'], sorts: ['name', 'count'] }
   };
   function escape(s) { return C.esc(String(s == null ? '' : s)); }
